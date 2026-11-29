@@ -467,5 +467,5 @@
     throw new Error('content.yml not found');
   }
   load().then(c => { C = c; render(); window.addEventListener('hashchange', render); })
-    .catch(e => { app.innerHTML = `<p class="error">The site's content file couldn't be read: ${esc(e.message)}. If you just edited content.yml, check for a missing quote or a wrong indent near your change.</p>`; });
+    .catch(e => { app.innerHTML = `<p class="error">The site’s content file couldn’t be read: ${esc(e.message)}. If you just edited content.yml, check for a missing quote or a wrong indent near your change.</p>`; });
 })();
