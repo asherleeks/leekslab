@@ -271,3 +271,19 @@ body.home footer{border-top:none}
   footer .foot-links a{font-size:var(--fine);color:var(--ink-muted);text-decoration-color:var(--border)}
   footer .foot-links{gap:6px 18px}
 }
+
+/* Home page fits on one screen (no scroll): tighter gaps, and the hexagon sun
+   shrinks a little on short screens so the footer always stays in view. */
+body.home .hero{padding-top:var(--space-2)}
+body.home .hero .sun{width:auto;max-width:min(680px,100%);height:auto;max-height:max(130px,calc(100dvh - 450px));margin-top:var(--space-2)}
+body.home .tagline{margin-top:12px}
+body.home footer{margin-top:var(--space-2);padding:var(--space-3) 0 var(--space-2)}
+body.home footer .fine{margin-top:var(--space-2)}
+@media (max-width:700px){
+  body.home .hero{padding-top:var(--space-1)}
+  body.home .hero .sun{max-height:max(110px,calc(100dvh - 430px))}
+  body.home footer{padding-top:var(--space-2)}
+}
+/* corner hexagons scaled to the shorter home footer */
+body.home footer .corner{width:274px;right:-98px;bottom:-124px}
+@media (max-width:700px){body.home footer .corner{width:170px;right:-65px;bottom:-85px}}
