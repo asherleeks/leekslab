@@ -93,6 +93,8 @@ people:
         url: https://asherleeks.com
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=oQd3NZoAAAAJ&hl=en&authuser=1
+      - label: CV
+        url: files/asher-leeks-cv.pdf
   - name: Rowan Green
     role: Killam postdoctoral fellow
     photo: images/rowan.jpg
