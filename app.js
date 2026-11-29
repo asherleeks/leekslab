@@ -407,7 +407,7 @@
       const ini = /^\[/.test(p.name) ? '' : p.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
       const now = p.now_url ? `<a href="${esc(p.now_url)}">${t(p.now)}</a>` : t(p.now);
       return `<div class="person">${p.photo ? picFrame(`<div class="pic"><img src="${esc(p.photo)}" alt="${esc(p.name)}"></div>`) : ''}
-        <h3>${t(p.name)}</h3><p class="meta">${t(p.dates)}</p><p>${t(p.text)}</p><p class="meta">${now}</p></div>`;
+        <h3>${t(p.name)}</h3><p class="meta">${t(p.dates)}</p>${p.text ? `<p>${t(p.text)}</p>` : ''}${p.now ? `<p class="meta">${now}</p>` : ''}</div>`;
     };
     const alumni = C.alumni && C.alumni.length ? `<details class="former"><summary><h2>Former lab members</h2></summary>
         <div class="people">${C.alumni.map(former).join('')}</div></details>` : '';
