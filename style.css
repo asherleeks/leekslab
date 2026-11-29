@@ -253,4 +253,4 @@ body.home footer{border-top:none}
 
 /* animated paper icons: parts move with CSS transforms and may travel past the icon's box */
 .pub-icon.anim{overflow:visible}
-.pub-icon.anim g{transform-box:view-box;transform-origin:0 0}
+.pub-icon.anim g,.pub-icon.anim rect{transform-box:view-box;transform-origin:0 0}

@@ -115,18 +115,15 @@
       svg += `<g class="coop">${poly(h, B, '#fff', 1.8) + genome(12, 13, 0.9, B)}</g>`;
       svg += `<g class="cheat" style="opacity:0"><g class="horns"><path d="M7.2 7.6 L 6 1.8 L 9.6 5.4 Z" fill="${D}"/><path d="M16.8 7.6 L 18 1.8 L 14.4 5.4 Z" fill="${D}"/></g>${poly(h, O, '#fff', 1.8) + genome(12, 13, 0.9, O)}</g>`;
     } else if (kind === 'symbionts') {
-      // a host cell (minimal capsule) with teal symbionts inside; it can split into two daughter cells
-      w = 42; anim = kind; const N = '#09345f', T = '#39b9c4';
-      const cap = (x0, x1, cls, op = 1) => `<rect class="${cls}" x="${x0}" y="4" width="${x1 - x0}" height="14" rx="7" fill="#fff" stroke="${N}" stroke-width="1.3" ${op < 1 ? `style="opacity:${op}"` : ''}/>`;
-      const sym = (x, y, cls = '', hidden = false) => `<g class="sym ${cls}" style="transform:translate(${x}px,${y}px)${hidden ? ';opacity:0' : ''}"><circle r="1.9" fill="${T}"/></g>`;
-      const L = [[6.5, 11], [13, 8.5]], Lc = [[9.5, 14.5], [14.5, 13.5]];
-      svg += `<g class="d1g">${cap(1, 19, 'd1r', 0)}</g>`;
-      svg += `<g class="d2g" style="transform:translate(0px,0px)">${cap(19, 37, 'd2r', 0)}</g>`;
-      svg += cap(1, 37, 'host');
-      L.forEach(([x, y]) => svg += sym(x, y, 'l'));
-      Lc.forEach(([x, y], i) => svg += sym(x, y, 'l new n' + i, true));
-      L.forEach(([x, y]) => svg += sym(x + 18, y, 'r'));
-      Lc.forEach(([x, y], i) => svg += sym(x + 18, y, 'r new n' + (i + 2), true));
+      // a host cell (minimal capsule) with teal symbionts inside; it divides, one daughter is infected from outside by a cheat
+      w = 50; anim = kind; const N = '#09345f', T = '#39b9c4';
+      const cap = (x0, x1, cls, op = 1) => `<rect class="${cls}" x="${x0}" y="4" width="${x1 - x0}" height="14" rx="7" fill="#fff" stroke="${N}" stroke-width="1.3" vector-effect="non-scaling-stroke" ${op < 1 ? `style="opacity:${op}"` : ''}/>`;
+      const sym = (x, y, cls, col = T, hidden = false) => `<g class="sym ${cls}" data-x="${x}" data-y="${y}" style="transform:translate(${x}px,${y}px)${hidden ? ';opacity:0' : ''}"><circle r="1.9" fill="${col}"/></g>`;
+      svg += cap(1, 19, 'd1r', 0) + cap(19, 37, 'd2r', 0) + cap(1, 37, 'host');
+      SYM.L.forEach(([x, y]) => svg += sym(x, y, 'l'));
+      SYM.Lc.forEach(([x, y], i) => svg += sym(x, y, 'l lc lc' + i, T, true));
+      SYM.R.forEach(([x, y]) => svg += sym(x, y, 'r'));
+      svg += sym(SYM.ch[0], -9, 'ch', O, true) + sym(SYM.chc[0], SYM.chc[1], 'chc', O, true);
     } else if (kind === 'coins') {
       // a virus that gives away gold coins
       w = 44; anim = kind; const G = '#d9a521', GD = '#9a6f05';
@@ -155,6 +152,8 @@
     } else return '';
     return `<svg class="pub-icon${anim ? ' anim' : ''}" ${anim ? `data-anim="${anim}"` : ''} width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" ${H !== 22 ? `style="vertical-align:-${(H - 22) / 2 + 4}px"` : ''} aria-hidden="true">${svg}</svg>`;
   };
+  // symbiont icon positions: left daughter's two residents and their copies, right daughter's residents, the incoming cheat and its copy
+  const SYM = { L: [[6.5, 11], [13, 8.5]], Lc: [[9.5, 14.5], [14.5, 13.5]], R: [[24.5, 11], [31, 8.5]], ch: [29.5, 14], chc: [33.5, 12.5] };
   // collective infectious unit: seven packed cells, and an edge that hugs the whole cluster
   const CIU_CELLS = r => { const dx = r * Math.sqrt(3); return [[0, 0], [dx, 0], [-dx, 0], [dx / 2, -r * 1.5], [-dx / 2, -r * 1.5], [dx / 2, r * 1.5], [-dx / 2, r * 1.5]]; };
   // the edge: one flat-topped hexagon (turned 30° to the cells) that encloses the whole cluster with a margin
@@ -223,13 +222,14 @@
       const src = [...svg.querySelectorAll('.v')], n = Math.min(4, Math.floor(roomRight(svg) / 21));
       for (let k = 0; k < n; k++) {
         const c = src[k % 2].cloneNode(true); c.classList.add('copy'); svg.appendChild(c);
-        const x0 = 31, x1 = 52 + 21 * k, hops = 2 + k, frames = [];
+        // copies come from both virions in turn: the left one's copies vault over its partner
+        const x0 = k % 2 ? 31 : 10, x1 = 52 + 21 * k, hops = 2 + k, frames = [];
         for (let j = 0; j <= hops * 2; j++) {
-          const t = j / (hops * 2), h = j % 2 ? -9 * Math.pow(0.7, (j - 1) / 2) : 0;
+          const t = j / (hops * 2), h = j % 2 ? -(x0 === 10 && j === 1 ? 14 : 9) * Math.pow(0.7, (j - 1) / 2) : 0;
           frames.push({ transform: tr(x0 + (x1 - x0) * t, 11 + h, 360 * t * (1 + k * 0.5)), offset: t });
         }
         c.style.transform = tr(x0, 11); c.style.opacity = 0;
-        const o = { duration: 500 + hops * 260, delay: k * 220 };
+        const o = { duration: 500 + hops * 260, delay: k * 340 };
         run.A(c, [{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1 }], o);
         run.A(c, frames, { ...o, easing: 'linear' });
       }
@@ -264,19 +264,34 @@
         ], { duration: 1600, delay: i * 30, easing: 'ease-in-out' });
       });
     },
-    // the symbionts multiply inside the host, then the host cell divides into two daughters
+    // the host divides; the left daughter's symbionts (inherited vertically) divide; a cheat symbiont arrives from outside
+    // and infects the right daughter, then divides; finally the left cell grows so much it bumps the right one away
     symbionts(svg, run) {
-      const q = c => svg.querySelector(c), k = ms => ms / 1900, o = { duration: 1900, easing: 'ease-in-out' };
-      svg.querySelectorAll('.sym.new').forEach((g, i) => {
-        const t = g.style.transform, t0 = 150 + i * 120;
-        run.A(g, [{ opacity: 0, transform: t + ' scale(0.2)' }, { opacity: 0, transform: t + ' scale(0.2)', offset: k(t0) }, { opacity: 1, transform: t + ' scale(1.25)', offset: k(t0 + 220) }, { opacity: 1, transform: t + ' scale(1)', offset: k(t0 + 320) }, { opacity: 1, transform: t + ' scale(1)' }], { duration: 1900 });
+      const T = 4600, q = c => svg.querySelector(c);
+      const E = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+      const s1 = t => 1 + 0.5 * E(2900, 3900, t), s2 = t => 1 + 0.06 * E(2900, 3900, t);
+      let tc = T; for (let t = 2900; t <= 3900; t += 5) if (1 + 18 * s1(t) >= 25) { tc = t; break; }
+      const bump = t => t < tc ? 0 : t < tc + 200 ? 5.5 * Math.sin(Math.PI / 2 * (t - tc) / 200) : 5.5 - 2 * E(tc + 200, tc + 600, t);
+      const dx2 = t => 6 * E(450, 800, t) + Math.max(0, 1 + 18 * s1(t) - 25) + bump(t);
+      const L = (x, y, t) => [1 + (x - 1) * s1(t), 11 + (y - 11) * s1(t)];
+      const Rp = (x, y, t) => [28 + (x - 28) * s2(t) + dx2(t), 11 + (y - 11) * s2(t)];
+      const pop = (t, t0) => t < t0 ? 0.2 : t < t0 + 220 ? 0.2 + 1.05 * (t - t0) / 220 : t < t0 + 320 ? 1.25 - 0.25 * (t - t0 - 220) / 100 : 1;
+      const S = (el, fn) => { const f = []; for (let t = 0; t <= T; t += 40) f.push({ ...fn(t), offset: t / T }); run.A(el, f, { duration: T, easing: 'linear' }); };
+      const at = ([x, y], k = 1) => `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${k.toFixed(3)})`;
+      // the cell divides
+      S(q('.host'), t => ({ opacity: 1 - E(150, 450, t) }));
+      S(q('.d1r'), t => ({ opacity: E(150, 450, t), transform: `translate(1px,11px) scale(${s1(t).toFixed(3)}) translate(-1px,-11px)` }));
+      S(q('.d2r'), t => ({ opacity: E(150, 450, t), transform: `translate(${dx2(t).toFixed(2)}px,0px) translate(28px,11px) scale(${s2(t).toFixed(3)}) translate(-28px,-11px)` }));
+      // left: the two inherited symbionts divide (same colour)
+      svg.querySelectorAll('.sym.l:not(.lc)').forEach(g => S(g, t => ({ transform: at(L(+g.dataset.x, +g.dataset.y, t)) })));
+      svg.querySelectorAll('.sym.lc').forEach((g, i) => {
+        const t0 = 950 + i * 160, src = SYM.L[i], dst = [+g.dataset.x, +g.dataset.y];
+        S(g, t => { const m = E(t0, t0 + 300, t); return { opacity: t < t0 ? 0 : 1, transform: at(L(src[0] + (dst[0] - src[0]) * m, src[1] + (dst[1] - src[1]) * m, t), pop(t, t0)) }; });
       });
-      // the cell pinches in two, then the daughters drift apart (the right one takes its symbionts with it)
-      run.A(q('.host'), [{ opacity: 1 }, { opacity: 1, offset: k(850) }, { opacity: 0, offset: k(1150) }, { opacity: 0 }], o);
-      ['.d1r', '.d2r'].forEach(c => run.A(q(c), [{ opacity: 0 }, { opacity: 0, offset: k(850) }, { opacity: 1, offset: k(1150) }, { opacity: 1 }], o));
-      const apart = [{ transform: tr(0, 0) }, { transform: tr(0, 0), offset: k(1150) }, { transform: tr(4, 0) }];
-      run.A(q('.d2g'), apart, o);
-      svg.querySelectorAll('.sym.r').forEach(g => { const t = g.style.transform; run.A(g, [{ transform: t }, { transform: t, offset: k(1150) }, { transform: t + ' translate(4px,0px)' }], o); });
+      // right: the residents stay put; a cheat comes down from above, gets in, and divides
+      svg.querySelectorAll('.sym.r').forEach(g => S(g, t => ({ transform: at(Rp(+g.dataset.x, +g.dataset.y, t)) })));
+      S(q('.ch'), t => ({ opacity: E(1400, 1550, t), transform: at(Rp(SYM.ch[0], -9 + 23 * E(1450, 2150, t), t)) }));
+      S(q('.chc'), t => { const t0 = 2350, m = E(t0, t0 + 300, t); return { opacity: t < t0 ? 0 : 1, transform: at(Rp(SYM.ch[0] + (SYM.chc[0] - SYM.ch[0]) * m, SYM.ch[1] + (SYM.chc[1] - SYM.ch[1]) * m, t), pop(t, t0)) }; });
     },
     // a few gold coins pop out of the virus and land in a little pile to its right
     coins(svg, run) {
