@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 624" width="624" height="624" fill="none" stroke-width="12" stroke-linejoin="miter">
+  <!-- Leeks Lab hexagon motif: 8 concentric pointy-top hexagons, one shared centre, equal 30px spacing, equal 12px strokes, fading outer to inner -->
+  <polygon points="312.00,12.00 571.81,162.00 571.81,462.00 312.00,612.00 52.19,462.00 52.19,162.00" stroke="#ccd3da"/>
+  <polygon points="312.00,42.00 545.83,177.00 545.83,447.00 312.00,582.00 78.17,447.00 78.17,177.00" stroke="#d2d7de"/>
+  <polygon points="312.00,72.00 519.85,192.00 519.85,432.00 312.00,552.00 104.15,432.00 104.15,192.00" stroke="#d7dbe2"/>
+  <polygon points="312.00,102.00 493.87,207.00 493.87,417.00 312.00,522.00 130.13,417.00 130.13,207.00" stroke="#dce0e5"/>
+  <polygon points="312.00,132.00 467.88,222.00 467.88,402.00 312.00,492.00 156.12,402.00 156.12,222.00" stroke="#e1e5e9"/>
+  <polygon points="312.00,162.00 441.90,237.00 441.90,387.00 312.00,462.00 182.10,387.00 182.10,237.00" stroke="#e6e9ed"/>
+  <polygon points="312.00,192.00 415.92,252.00 415.92,372.00 312.00,432.00 208.08,372.00 208.08,252.00" stroke="#ebedf0"/>
+  <polygon points="312.00,222.00 389.94,267.00 389.94,357.00 312.00,402.00 234.06,357.00 234.06,267.00" stroke="#f0f2f4"/>
+</svg>

@@ -1,0 +1,432 @@
+# ===================================================================
+#  LEEKS LAB WEBSITE: ALL CONTENT LIVES IN THIS ONE FILE
+#
+#  To update the site, edit the text below and save. Nothing else needs
+#  to change.
+#
+#  Conventions:
+#   - Text in [square brackets] is a PLACEHOLDER waiting for your words.
+#     It shows on the site in grey italics with a dashed outline.
+#   - Text wrapped in {{claude: ... }} was WRITTEN BY CLAUDE. It shows
+#     on the site with a yellow highlight until you replace it or remove
+#     the wrapper to approve it.
+#   - Everything else is your own text, copied word for word from your
+#     websites, talks and adverts.
+# ===================================================================
+
+site:
+  name: Leeks Lab
+  department: UBC Zoology
+  department_url: https://www.zoology.ubc.ca/
+  tagline: we study the social lives of viruses
+  themes: [theory, experiment, data]
+  email: "[lab email]"
+  scholar: https://scholar.google.com/citations?user=oQd3NZoAAAAJ&hl=en&authuser=1
+  personal_site: https://asherleeks.com
+  bluesky: https://bsky.app/profile/asherleeks.bsky.social
+
+# ---------------------------------------------------------- HOME
+home:
+  intro: "[Home page introduction: a few sentences about the lab, in your words]"
+  featured_papers: [multipartite]      # ids from the publications list below
+
+# ---------------------------------------------------------- SOCIAL VIRUSES?
+social_viruses:
+  blurb: "[What we mean by social viruses]"
+  more_title: find out more...
+  links:
+    - kind: talk
+      label: TED talk
+      title: Asher’s TED Talk
+      by: Asher Leeks
+      date: 7 October 2025
+      url: https://www.youtube.com/watch?v=t3hjnRL5y7E
+    - kind: article
+      label: Quanta Magazine
+      title: Viruses Finally Reveal Their Complex Social Life
+      by: Carl Zimmer
+      date: 11 April 2024
+      url: https://www.quantamagazine.org/viruses-finally-reveal-their-complex-social-life-20240411/
+    - kind: paper
+      label: Review paper
+      title: Open questions in the social lives of viruses
+      by: Leeks et al., Journal of Evolutionary Biology
+      date: "2023"
+      url: https://onlinelibrary.wiley.com/doi/full/10.1111/jeb.14203
+
+# ---------------------------------------------------------- RESEARCH
+research:
+  intro: ""
+  themes:
+    - title: theory
+      text: "We build theoretical models to explain the evolution of puzzling viral social traits, often drawing on frameworks within evolutionary game theory and population genetics."
+      figure: images/research-theory.jpg          # e.g. images/theory.png (leave "" for an empty frame)
+      caption: ""
+    - title: experiment
+      text: "We experimentally evolve bacteriophages in the laboratory, in order to test evolutionary models, and to allow ourselves to be inspired by evolution’s creativity."
+      figure: images/research-experiment.jpg
+      caption: ""
+    - title: data
+      text: "We conduct bioinformatic and statistical analyses of viral sequencing datasets, in order to understand the natural history of sociality in viruses."
+      figure: images/research-data.png
+      caption: ""
+
+# ---------------------------------------------------------- PEOPLE
+# Bios are copied word for word from asherleeks.com/people.
+people:
+  - name: Asher Leeks
+    role: Principal Investigator
+    photo: images/asher.jpg
+    bio: >-
+      Hi! I’m Asher. I study social evolution in viruses. I’ve been an Assistant
+      Professor at the University of British Columbia since March 2025. Before
+      that I did a postdoc with Paul Turner at Yale, and a DPhil with Stuart
+      West at Oxford. My group uses theoretical, computational, and experimental
+      approaches to study all aspects of viral social evolution. I consider
+      myself extremely fortunate to work with the delightful and talented
+      individuals on this page.
+    links:
+      - label: asherleeks.com
+        url: https://asherleeks.com
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=oQd3NZoAAAAJ&hl=en&authuser=1
+  - name: Rowan Green
+    role: Killam postdoctoral fellow
+    photo: images/rowan.jpg
+    bio: >-
+      Hi, I’m Rowan and I study the causes and consequences of mutations in
+      microbes. Some mutations are more likely than others (mutational bias) and
+      I’m interested in how these biases can drive evolution and how they
+      themselves evolve. I’m currently working with Asher Leeks on various
+      bioinformatics projects related to the evolution of ‘Viral Cheats’. This
+      largely involves accessing public datasets of viral deep sequencing and
+      using them to reconstruct within host viral populations, my main model
+      systems are human and avian influenza. Prior to this bioinformatics
+      postdoc I have been really lucky to dabble in a wide variety of systems
+      and approaches with my PhD mainly consisting of wet lab microbiology and
+      mathematical modelling, a research assistantship focussed on ecosystem
+      surveying in reforested areas and an honours project surveying
+      pollinators of non-native plants. I am passionate about prioritising
+      reproducible science, mentoring and outreach in my scientific practice.
+  - name: Liya Miksovsky
+    role: PhD student
+    photo: images/liya.jpg
+    bio: >-
+      Hello! I’m Liya. I’m a PhD student in the Leeks Lab, currently working on
+      two projects to understand how social interactions impact virus evolution
+      and ecology. First, I’m using experimental evolution of a model virus,
+      phage M13, to understand how cooperators coevolve with cheats and how
+      cheating results in different ecological outcomes. Second, I’m exploring
+      how social evolution theory, in particular Hamilton’s Rule, can help us
+      understand why superinfection exclusion evolves. My primary advisor is
+      Dr. Asher Leeks, and I am co-advised by Dr. Kayla King. My favorite
+      viruses include the T-even phages, M13, mimiviruses, and Citrus Tristeza
+      Virus. My least favorite virus is Vaccinia Virus.
+
+# The "You?" card at the end of the people list, from your recruitment slide.
+people_you:
+  label: You?
+  link_text: how to join the lab
+
+# Former lab members: shown in an expandable "Former lab members" section
+# under the people list. For each person, include:
+#   - photo: a photo they've sent us (put it in images/)
+#   - text:  a sentence or two on what they did in the lab
+#   - dates: the dates when they were in the lab
+#   - now / now_url: where they are now, with a link to their current
+#     website (or equivalent)
+# Copy the template entry below for each person.
+alumni:
+  - name: "[Name]"
+    photo: ""
+    dates: "[dates in the lab]"
+    text: "[a sentence or two on what they did in the lab]"
+    now: "[where they are now]"
+    now_url: ""
+
+# ---------------------------------------------------------- PUBLICATIONS
+# Summaries and citations are copied word for word from
+# asherleeks.com/publications. "widget" adds an interactive figure from
+# the widgets/ folder under that paper.
+publications_intro:
+  - "For the most up-to-date list of the lab’s publications, please check Asher’s Google Scholar page."
+  - "We are always happy to share our work, so please email Asher if you have any difficulties accessing any of our papers."
+
+publications:
+  - section: Research papers
+    subsection: Social Interactions in Viruses
+    items:
+      - id: multipartite
+        icon: multipartite
+        heading: "Multipartite viruses"
+        summary: >-
+          Some viruses have evolved split genomes, in which the viral genome is
+          encapsidated across multiple segments, each of which must reach a host
+          independently for a successful infection. Despite the clear costs, this
+          ‘multipartite’ lifestyle has evolved multiple times, and accounts for
+          nearly 20% of known plant viral species. Existing explanations have relied
+          on group-level benefits, which cannot realistically be large enough to
+          explain the widespread existence of multipartitism. We showed that
+          evolutionary cheating can provide an answer: multipartitism can arise from
+          the sequential invasion of different types of viral cheat. This mechanism
+          does not require a group benefit, and hence can explain multipartitism
+          under realistic conditions, including the transition to highly
+          multipartite viruses with more than two genome segments.
+        authors: "Leeks, A., Young, P.G., Turner, P.E., Wild, G. & West, S.A."
+        year: 2023
+        title: "Cheating leads to the evolution of multipartite viruses."
+        journal: "PLOS Biology 21: e3002092."
+        url: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002092
+        widget: multipartite    # interactive figure in widgets/multipartite.js
+        widget_intro: "Have a play with the core logic of our analytical model here:"
+
+      - id: collective
+        icon: collective
+        heading: "Collective infectious units"
+        summary: >-
+          Many viruses disperse as groups, inside ‘collective infectious units’.
+          Although these structures appear across many different viruses, there are
+          few ideas for why they are favoured over individual transmission. We
+          modelled some evolutionary hypotheses that could drive the evolution of
+          collective infectious units.
+        authors: "Leeks, A., Sanjuán, R. & West, S.A."
+        year: 2019
+        title: "The evolution of collective infectious units in viruses."
+        journal: "Virus Research 265: 94–101."
+        url: https://doi.org/10.1016/j.virusres.2019.03.013
+
+      - id: coinfection
+        icon: coinfection
+        heading: "Beneficial coinfection"
+        summary: >-
+          Many viral infections show high levels of diversity, with many different
+          variants of the same virus coexisting inside a host. This diversity
+          presents an evolutionary problem: why don’t the faster-growing variants
+          out-compete the slower-growing variants? We showed that diversity can be
+          maintained if host cells infected by multiple different variants are more
+          productive than cells infected by just one variant, a phenomenon that
+          could be relatively common in RNA viruses.
+        authors: "Leeks, A., Segredo-Otero, E.A., Sanjuán, R. & West, S.A."
+        year: 2018
+        title: "Beneficial coinfection can promote within-host viral diversity."
+        journal: "Virus Evol 4."
+        url: https://doi.org/10.1093/ve/vey028
+
+  - section: Research papers
+    subsection: Theory of Mutualisms
+    items:
+      - id: symbionts
+        heading: "Transmission mode and relatedness"
+        summary: >-
+          Symbionts that transmit vertically (from parent to offspring) generally
+          provide more help to their host than those that transmit horizontally
+          (from adult host to adult host). Two main explanations have been proposed
+          for this: firstly, vertical transmission aligns the fitness interests of
+          host and symbiont; secondly, vertical transmission reduces mixing of
+          symbiont lineages, increasing the genetic relatedness between symbionts
+          sharing a host. We built a model in which both mechanisms could operate,
+          and we showed that the second mechanism tends to overshadow the first
+          mechanism.
+        authors: "Leeks, A., dos Santos, M. & West, S.A."
+        year: 2019
+        title: "Transmission, relatedness, and the evolution of cooperative symbionts."
+        journal: "J Evol Biol jeb.13505."
+        url: https://doi.org/10.1111/jeb.13505
+
+  - section: Review Papers
+    items:
+      - id: openquestions
+        icon: openbook
+        heading: "Open questions in the social lives of viruses"
+        summary: >-
+          Social interactions are critical for understanding viruses. At the same
+          time, viruses can challenge existing ideas within social evolution,
+          sometimes requiring new kinds of theoretical explanation. We wrote this
+          paper to highlight these opportunities, focusing on conceptual advances
+          that could arise through studying the evolution of viral social
+          interactions. We describe the ways in which viruses can be social, we
+          discuss five key unsolved conceptual questions, and we suggest the types
+          of theoretical and empirical work that could be useful for driving the
+          field forward.
+        authors: "Leeks, A., Bono, L.M., Ampolini, E.A., Souza, L.S., Höfler, T., Mattson, C.L., Dye, A.E., & Díaz-Muñoz, S.L."
+        year: 2023
+        title: "Open questions in the social lives of viruses."
+        journal: "Journal of Evolutionary Biology 36: 1551–1567."
+        url: https://onlinelibrary.wiley.com/doi/full/10.1111/jeb.14203
+        note: >-
+          This paper was an invited review following our Social Lives of Viruses
+          meeting in 2022, and emerged from discussions among early career
+          researchers who attended the meeting. Our paper was released alongside six
+          invited commentaries by others in the field; brief summaries and links to
+          each of the associated commentaries can be found here.
+        note_link: https://x.com/AsherLeeks/status/1730280617923797397?s=20
+
+      - id: cheating
+        icon: devil
+        heading: "The evolution of cheating in viruses"
+        summary: >-
+          Often, the best way to see viral sociality is when it breaks down. This
+          happens when viral cheats emerge; these are molecular parasites that
+          exploit other viruses. Some viral cheats are familiar and have long been
+          studied within virology. For example: defective interfering genomes are
+          deletion mutants that arise in most known viruses, and spread by
+          parasitising shared gene products in coinfection; satellite viruses
+          similarly exploit wild-type viruses, and have long been known to determine
+          plant virus pathogenicity and influence human health. In this paper, we
+          used the evolutionary concept of cheating to define these and other viral
+          parasites, highlighting the common evolutionary threads that link these
+          otherwise disparate viral entities. We show how to formally test for
+          cheating in viruses, we survey the diversity of known viral cheats, and we
+          discuss the opportunities that studying viral cheats could unlock for both
+          virology and evolutionary biology.
+        authors: "Leeks, A., West, S.A. & Ghoul, M."
+        year: 2021
+        title: "The evolution of cheating in viruses."
+        journal: "Nature Communications. 12: 6928."
+        url: https://www.nature.com/articles/s41467-021-27293-6
+
+      - id: cheattherapy
+        icon: syringe
+        heading: "Cheat therapy in viruses and beyond"
+        summary: >-
+          The idea of developing cheats into therapeutics is longstanding in the
+          bacterial literature, and has been proposed as an attractive alternative
+          to antibiotics. But despite decades of interest, progress has been
+          relatively slow in bringing this therapy to the clinic in bacteria. In
+          contrast, virologists have been developing analogous cheat-based antiviral
+          therapeutics successfully for decades, in the form of therapeutic
+          interfering particles (TIPs). We compared the reasons why cheat therapy
+          has been so much more successful in viruses, revealing the evolutionary
+          principles that underlie this new therapeutic concept. For viruses, the
+          evidence for efficacy is clear, and the key roadblocks are to do with
+          analysing the safety and potential resistance of cheat-based
+          therapeutics.
+        authors: "Griffin, A.S. & Leeks, A."
+        year: 2025
+        title: "Exploiting social traits for clinical applications in bacteria and viruses."
+        journal: "npj Antimicrobials and Resistance 3: 1–9."
+        url: https://www.nature.com/articles/s44259-025-00091-6
+
+  - section: Commentaries
+    items:
+      - id: altruism
+        heading: "Altruism in a virus"
+        summary: >-
+          We wrote a short commentary on Domingo-Calap et al’s work showing that
+          viral suppression of interferon release from infected cells is costly to
+          individual viruses, but provides a group benefit. Consequently, we can
+          understand why viruses have evolved to suppress interferon by applying
+          the evolutionary concept of altruism.
+        authors: "Leeks, A. & West, S.A."
+        year: 2019
+        title: "Altruism in a virus."
+        journal: "Nat Microbiol 4: 910–911."
+        url: http://doi.org/10.1038/s41564-019-0463-0
+
+      - id: hyperspeed
+        heading: "The tragedy of the commons at hyperspeed"
+        summary: >-
+          We wrote a short commentary on Kubota et al’s work showing that
+          filamentous phage cheats can set in motion rapid coevolutionary cycles in
+          clinically relevant conditions.
+        authors: "Leeks, A. & Díaz-Muñoz, S.L."
+        year: 2025
+        title: "Phage–bacteria dynamics: The tragedy of the commons at hyperspeed."
+        journal: "Current Biology 35: R1153–R1155."
+        url: https://www.cell.com/current-biology/abstract/S0960-9822(25)01402-2
+
+  - section: Thesis
+    items:
+      - id: thesis
+        heading: ""
+        summary: >-
+          Asher’s doctoral thesis is freely available here. The introduction and
+          conclusion are otherwise unpublished and contain some commentary on the
+          links between social evolution theory and virology.
+        url: https://ora.ox.ac.uk/objects/uuid:9886f382-cc8a-4644-90db-92d414d78270/download_file?safe_filename=Thesis_submitted.pdf&type_of_work=Thesis
+
+# ---------------------------------------------------------- NEWS
+# Newest first. Optional per item: link_text + link_url (turns those words
+# into a link), photo (an image in images/) or photos (a list of images that
+# fade from one to the next), note (a short line underneath),
+# and slideshow (a list of images that slowly fade from one to the next).
+news:
+  - date: Friday October 30th 2026
+    text: "We made a pumpkin based on Joe McKellar and Karim Majzoub's spooky discovery that deltaviruses spread as viral 'trojan horses'. Unfortunately, our pumpkin did not place at the BRC's annual pumpkin-carving competition :( Next year!"
+    link_text: trojan horses              # these words in the text become a link
+    link_url: https://www.cell.com/cell/fulltext/S0092-8674(26)00165-0
+    photo: images/news-2026-10-30-pumpkin.jpg
+    photo_full: true          # show the whole photo, uncropped
+  - date: September 17th, 2026
+    text: "We're very grateful to receive a Peter Wall legacy award, to begin to apply sociovirology to tackle problems in the BC wine industry. For more details, see here."
+    link_text: see here
+    link_url: https://zoology.ubc.ca/article/news/asher-leeks-team-awarded-2026-wall-research-team-faculty-award
+    photo: images/news-2026-09-17-wall-award.jpg
+    photo_wide: true          # show the photo wider than a thumbnail
+  - date: August 4th-8th 2026
+    text: "We hosted the social lives of viruses! It was such a pleasure to host more than 100 sociovirologists at UBC this August. This was the biggest social viruses meeting to date, and we are looking forward to hosting more of these at UBC in the future... Many thanks to CIHR, UBC, and the Gordon & Betty Moore Foundation for generous funding."
+    link_text: social lives of viruses
+    link_url: https://socialviruses.zoology.ubc.ca
+    note: video coming soon...
+    slideshow:
+      - images/news-2026-08-slv-1.jpg
+      - images/news-2026-08-slv-2.jpg
+      - images/news-2026-08-slv-3.jpg
+      - images/news-2026-08-slv-4.jpg
+      - images/news-2026-08-slv-5.jpg
+      - images/news-2026-08-slv-6.jpg
+      - images/news-2026-08-slv-7.jpg
+      - images/news-2026-08-slv-8.jpg
+      - images/news-2026-08-slv-9.jpg
+  - date: 11th March 2026
+    text: "The first (of hopefully many...) Leeks lab & friends ski trips."
+    photo: images/news-2026-03-11-ski.jpg
+  - date: 13th February 2026
+    text: "We baked a cake for Darwin. The design is based on Darwin's classic experiment measuring the rate at which a stone is buried due to the action of earthworms under soil. Unfortunately, stiff competition (and our emphasis on design over taste...) prevented us from winning the Zoology department's Darwin birthday cake competition :( Planning has begun for next year..."
+    photos:
+      - images/news-2026-02-13-darwin-cake-1.jpg
+      - images/news-2026-02-13-darwin-cake-2.jpg
+  - date: October 31st 2025
+    text: "\"Trick or cheat!\" Our lab's first entry into the Zoology department's annual pumpkin-carving competition."
+    photo: images/news-2025-10-31-pumpkins.jpg
+  - date: 17th September 2025
+    text: "Asher speaks about social viruses at the opening of the new wing of the Biodiversity Research Centre."
+    link_text: Asher speaks about social viruses at the opening of the new wing of the Biodiversity Research Centre
+    link_url: https://ubc.ca.panopto.com/Panopto/Pages/Viewer.aspx?id=0a29062c-49b7-430e-a53a-b370017a8351
+  - date: 1st March 2025
+    text: "The Leeks Lab opens at UBC!"
+    photo: images/news-2026-03-01-lab-opens.jpg
+
+# ---------------------------------------------------------- JOIN US
+# The two lines below are from your lab advert, word for word.
+# "text" understands simple formatting: lines starting "- " become a bulleted
+# list, [words](link) becomes a link, and a blank line starts a new paragraph.
+join:
+  open_line: "We are always open to hearing from interested students, postdocs, or collaborators"
+  approaches: [evolutionary theory, experimental microbiology, viral bioinformatics]
+  photo: images/join-lab.jpg
+  tagline: "experience optional • enthusiasm essential"
+  # "text" understands simple formatting: lines starting "- " become a bulleted
+  # list, [words](link) becomes a link, __words__ are underlined, and a blank
+  # line starts a new paragraph.
+  text: |
+    To apply to join the lab as a graduate student or postdoc, please email asher.leeks@ubc.ca with the following:
+    - Your CV
+    - One paragraph describing an open research direction or question within sociovirology. Please give details on why you are interested in the specific open question you’ve chosen. Feel free to draw from one or more of our recent review papers for this (e.g. our [cheating](https://www.nature.com/articles/s41467-021-27293-6) review, our [open questions](https://onlinelibrary.wiley.com/doi/10.1111/jeb.14203) review, or our [clinical opportunities](https://www.nature.com/articles/s44259-025-00091-6) perspective).
+    - One paragraph describing how some of your past experiences or interests relate to our lab’s academic directions.
+
+    __Please do not use generative AI in your email.__
+
+# ---------------------------------------------------------- VALUES
+values:
+  intro: "[Introduction to the lab's values]"
+  documents:
+    - title: Mentoring
+      text: "[Mentoring document]"
+      file: ""        # e.g. docs/mentoring.pdf, or leave "" to write it here
+    - title: AI
+      text: "[AI document]"
+      file: ""
+    - title: Graduate school
+      text: "[Graduate school document]"
+      file: ""
