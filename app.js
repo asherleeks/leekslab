@@ -83,7 +83,7 @@
     const poly = (pts, stroke, fill = 'none', w = 1.6) => `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
     const genome = (cx, cy, s, col) => `<path d="M${cx - 3*s} ${cy - 4*s} C ${cx + 3*s} ${cy - 2*s}, ${cx - 3*s} ${cy + 2*s}, ${cx + 3*s} ${cy + 4*s}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`;
     const edges = (pts, cols) => pts.map((p, i) => { const q = pts[(i + 1) % 6]; return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${cols[i]}" stroke-width="1.8" stroke-linecap="round"/>`; }).join('');
-    let svg = '', w = 0;
+    let svg = '', w = 0, H = 22;
     // animated icons: each moving part is a <g> drawn around (0,0) and placed with a CSS transform
     const at = (x, y) => `style="transform:translate(${x}px,${y}px)"`;
     let anim = '';
@@ -115,22 +115,23 @@
       svg += `<g class="coop">${poly(h, B, '#fff', 1.8) + genome(12, 13, 0.9, B)}</g>`;
       svg += `<g class="cheat" style="opacity:0"><g class="horns"><path d="M7.2 7.6 L 6 1.8 L 9.6 5.4 Z" fill="${D}"/><path d="M16.8 7.6 L 18 1.8 L 14.4 5.4 Z" fill="${D}"/></g>${poly(h, O, '#fff', 1.8) + genome(12, 13, 0.9, O)}</g>`;
     } else if (kind === 'syringe') {
-      w = 72; anim = kind; const N = '#09345f';
-      // the syringe (moved down 3px so the needle meets the person's shoulder)
-      svg += `<g class="syr" style="transform:translate(0px,3px)">`;
+      w = 80; H = 32; anim = kind; const N = '#09345f';
+      // the syringe, holding one small cheat (drawn 13px lower so the needle meets the person's shoulder)
+      svg += `<g class="syr" style="transform:translate(0px,13px)">`;
       svg += `<rect x="11" y="5.5" width="24" height="11" rx="1.5" fill="#fff" stroke="${N}" stroke-width="1.4"/>`;
-      svg += `<g class="dose">${poly(hx(23, 11, 3.6), O, 'none', 1.4) + poly(hx(29.5, 11, 2.2), O, 'none', 1.1)}</g>`;
+      svg += `<g class="dose">${poly(hx(27, 11, 2.4), O, '#fff', 1.2)}</g>`;
       svg += `<g class="plunger"><line x1="1" y1="11" x2="6" y2="11" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="7" x2="1" y2="15" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/><line x1="6" y1="11" x2="12.5" y2="11" stroke="${N}" stroke-width="1.4"/><line x1="13" y1="7" x2="13" y2="15" stroke="${N}" stroke-width="1.6"/></g>`;
       svg += `<line x1="11" y1="3.5" x2="11" y2="18.5" stroke="${N}" stroke-width="1.4"/>`;
       svg += `<path d="M35 8.5 L 38 9.6 V 12.4 L 35 13.5" fill="none" stroke="${N}" stroke-width="1.3"/><line x1="38" y1="11" x2="47" y2="11" stroke="${N}" stroke-width="1.1" stroke-linecap="round"/></g>`;
-      // the patient: head and shoulders, sad until treated
-      svg += `<path d="M51.5 22 C 51.5 13, 70.5 13, 70.5 22" fill="#fff" stroke="${N}" stroke-width="1.3"/>`;
-      svg += `<circle cx="61" cy="6" r="4.2" fill="#fff" stroke="${N}" stroke-width="1.3"/><circle cx="59.5" cy="5" r="0.55" fill="${N}"/><circle cx="62.5" cy="5" r="0.55" fill="${N}"/>`;
-      svg += `<path class="sad" d="M59 8.6 Q 61 7.1 63 8.6" fill="none" stroke="${N}" stroke-width="1" stroke-linecap="round"/>`;
-      svg += `<path class="happy" d="M59 7.3 Q 61 9.2 63 7.3" fill="none" stroke="${N}" stroke-width="1" stroke-linecap="round" style="opacity:0"/>`;
-      svg += `<g class="dosed" style="opacity:0">${poly(hx(57.5, 18.6, 1.5), O, '#fff', 0.9) + poly(hx(62.6, 17.4, 1.5), O, '#fff', 0.9) + poly(hx(65.6, 19.8, 1.2), O, '#fff', 0.9)}</g>`;
+      // the patient: a big sad face, with one large cooperator virus inside
+      svg += `<path d="M53 32 C 53 19, 79 19, 79 32" fill="#fff" stroke="${N}" stroke-width="1.3"/>`;
+      svg += `<circle cx="66" cy="8.5" r="6.4" fill="#fff" stroke="${N}" stroke-width="1.4"/><circle cx="63.8" cy="7.2" r="0.8" fill="${N}"/><circle cx="68.2" cy="7.2" r="0.8" fill="${N}"/>`;
+      svg += `<path class="sad" d="M62.9 12.3 Q 66 9.9 69.1 12.3" fill="none" stroke="${N}" stroke-width="1.3" stroke-linecap="round"/>`;
+      svg += `<path class="happy" d="M62.9 10.5 Q 66 13.6 69.1 10.5" fill="none" stroke="${N}" stroke-width="1.3" stroke-linecap="round" style="opacity:0"/>`;
+      svg += `<g class="coopv" ${at(70.5, 27.3)}>${poly(hx(0, 0, 3.6), B, '#fff', 1.3)}<path d="M-1.4 -1.8 C 1.4 -0.9, -1.4 0.9, 1.4 1.8" fill="none" stroke="${B}" stroke-width="1" stroke-linecap="round"/></g>`;
+      [[60.5, 27.6], [63.6, 24.6], [63.8, 30], [58.4, 30.4]].forEach(([x, y], i) => svg += `<g class="ch ch${i}" style="opacity:0;transform:translate(${x}px,${y}px)">${poly(hx(0, 0, 1.75), O, '#fff', 1)}</g>`);
     } else return '';
-    return `<svg class="pub-icon${anim ? ' anim' : ''}" ${anim ? `data-anim="${anim}"` : ''} width="${w}" height="22" viewBox="0 0 ${w} 22" aria-hidden="true">${svg}</svg>`;
+    return `<svg class="pub-icon${anim ? ' anim' : ''}" ${anim ? `data-anim="${anim}"` : ''} width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" ${H !== 22 ? `style="vertical-align:-${(H - 22) / 2 + 4}px"` : ''} aria-hidden="true">${svg}</svg>`;
   };
   // collective infectious unit: seven packed cells, and an edge that hugs the whole cluster
   const CIU_CELLS = r => { const dx = r * Math.sqrt(3); return [[0, 0], [dx, 0], [-dx, 0], [dx / 2, -r * 1.5], [-dx / 2, -r * 1.5], [dx / 2, r * 1.5], [-dx / 2, r * 1.5]]; };
@@ -141,90 +142,133 @@
     return [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 180 * 60 * k; return `${(R * Math.cos(a)).toFixed(2)},${(R * Math.sin(a)).toFixed(2)}`; }).join(' L');
   };
 
-  /* ---------------- icon animations (play when a paper is opened) ---------------- */
+  /* ---------------- icon animations ----------------
+     Each plays when its paper opens. Every step is recorded, so closing the paper plays the
+     same steps backwards. Cheat therapy is the exception: it simply resets when closed. */
   const tr = (x, y, rot = 0) => `translate(${x}px,${y}px) rotate(${rot}deg)`;
+  const sc = (x, y, s) => `translate(${x}px,${y}px) scale(${s})`;
   const roomRight = svg => { const sm = svg.closest('summary'); return Math.max(0, sm.getBoundingClientRect().right - svg.getBoundingClientRect().right - 6); };
+  function newRun(svg) {
+    const run = { t0: performance.now(), recs: [], events: [], timers: [], reversing: false };
+    // A: animate el, starting `at` ms into the run; E: do something at `at` ms (with its undo)
+    run.A = (el, frames, opts, at = 0) => {
+      const rec = { el, frames, opts: { fill: 'forwards', ...opts }, at, anim: null };
+      const go = () => { rec.anim = el.animate(rec.frames, rec.opts); rec.anim.persist && rec.anim.persist(); };
+      at ? run.timers.push(setTimeout(go, at)) : go();
+      run.recs.push(rec);
+    };
+    run.E = (at, fwd, back) => { const ev = { at, fwd, back, done: false }; run.events.push(ev); run.timers.push(setTimeout(() => { fwd(); ev.done = true; }, at)); };
+    svg._run = run; return run;
+  }
+  const recEnd = r => r.at + (r.opts.delay || 0) + r.opts.duration;
+  function reverseIcon(svg, done) {
+    const run = svg._run; if (!run) return done();
+    run.timers.forEach(clearTimeout); run.timers = []; run.reversing = true;
+    const now = performance.now() - run.t0, total = Math.max(0, ...run.recs.map(recEnd), ...run.events.map(e => e.at));
+    const later = (ms, f) => run.timers.push(setTimeout(f, Math.max(0, ms)));
+    if (now >= total) {
+      // finished: mirror the whole timeline
+      run.recs.forEach(r => later(total - recEnd(r), () => {
+        if (!r.anim) return; r.anim.playbackRate = -1; r.anim.currentTime = (r.opts.delay || 0) + r.opts.duration; r.anim.play();
+        r.anim.onfinish = () => r.anim.cancel();
+      }));
+      run.events.forEach(e => later(total - e.at, e.back));
+      later(total + 60, done);
+    } else {
+      // closed part-way through: run back from wherever things are
+      run.recs.forEach(r => { if (r.anim) { r.anim.reverse(); r.anim.onfinish = () => r.anim.cancel(); } });
+      run.events.forEach(e => { if (e.done) later(now - e.at, e.back); });
+      later(now + 60, done);
+    }
+  }
   const ICON_ANIM = {
     // the three segments swap places a few times and settle in a new random order
-    multipartite(svg) {
+    multipartite(svg, run) {
       const vs = [...svg.querySelectorAll('.v')], X = [10, 31, 52];
-      let order = svg._order || [0, 1, 2];
-      const shuffle = () => { let o; do { o = [...order].sort(() => Math.random() - 0.5); } while (o.join() === order.join()); return o; };
-      for (let step = 0; step < 3; step++) setTimeout(() => {
-        const next = shuffle();
+      let order = [0, 1, 2];
+      for (let step = 0; step < 3; step++) {
+        let next; do { next = [...order].sort(() => Math.random() - 0.5); } while (next.join() === order.join());
         vs.forEach((v, i) => {
           const a = X[order.indexOf(i)], b = X[next.indexOf(i)];
           if (a === b) return;
-          const lift = a < b ? -5 : 5;
-          v.animate([{ transform: tr(a, 11) }, { transform: tr((a + b) / 2, 11 + lift) }, { transform: tr(b, 11) }], { duration: 380, easing: 'ease-in-out', fill: 'forwards' });
+          run.A(v, [{ transform: tr(a, 11) }, { transform: tr((a + b) / 2, 11 + (a < b ? -5 : 5)) }, { transform: tr(b, 11) }], { duration: 380, easing: 'ease-in-out' }, step * 430);
         });
-        order = next; svg._order = order;
-      }, step * 430);
+        order = next;
+      }
     },
     // copies of the two virions tumble off to the right and bounce along, so there are more of them
-    coinfection(svg) {
-      svg.querySelectorAll('.copy').forEach(c => c.remove());
+    coinfection(svg, run) {
       const src = [...svg.querySelectorAll('.v')], n = Math.min(4, Math.floor(roomRight(svg) / 21));
       for (let k = 0; k < n; k++) {
         const c = src[k % 2].cloneNode(true); c.classList.add('copy'); svg.appendChild(c);
-        const x0 = 31, x1 = 52 + 21 * k, hops = 2 + k;
-        const frames = [];
+        const x0 = 31, x1 = 52 + 21 * k, hops = 2 + k, frames = [];
         for (let j = 0; j <= hops * 2; j++) {
           const t = j / (hops * 2), h = j % 2 ? -9 * Math.pow(0.7, (j - 1) / 2) : 0;
           frames.push({ transform: tr(x0 + (x1 - x0) * t, 11 + h, 360 * t * (1 + k * 0.5)), offset: t });
         }
         c.style.transform = tr(x0, 11); c.style.opacity = 0;
-        c.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1 }], { duration: 500 + hops * 260, delay: k * 220, fill: 'forwards' });
-        c.animate(frames, { duration: 500 + hops * 260, delay: k * 220, easing: 'linear', fill: 'forwards' });
+        const o = { duration: 500 + hops * 260, delay: k * 220 };
+        run.A(c, [{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1 }], o);
+        run.A(c, frames, { ...o, easing: 'linear' });
       }
     },
     // the book shuts and opens again; its one virus has become many, of different sizes and shapes
-    openbook(svg) {
-      const pages = [...svg.querySelectorAll('.lp, .rp')], one = svg.querySelector('.one'), many = svg.querySelector('.many');
-      const fold = sc => `translate(17px,0px) scaleX(${sc}) translate(-17px,0px)`;
-      pages.forEach(g => g.animate([{ transform: fold(1) }, { transform: fold(0.04), offset: 0.4 }, { transform: fold(0.04), offset: 0.55 }, { transform: fold(1) }], { duration: 1300, easing: 'ease-in-out' }));
-      setTimeout(() => { one.style.opacity = 0; many.style.opacity = 1; }, 1300 * 0.47);
+    openbook(svg, run) {
+      const one = svg.querySelector('.one'), many = svg.querySelector('.many');
+      const fold = s => `translate(17px,0px) scaleX(${s}) translate(-17px,0px)`;
+      svg.querySelectorAll('.lp, .rp').forEach(g => run.A(g, [{ transform: fold(1) }, { transform: fold(0.04), offset: 0.4 }, { transform: fold(0.04), offset: 0.55 }, { transform: fold(1) }], { duration: 1300, easing: 'ease-in-out' }));
+      run.E(611, () => { one.style.opacity = 0; many.style.opacity = 1; }, () => { one.style.opacity = 1; many.style.opacity = 0; });
     },
     // the cooperator turns into a cheat, and its horns sprout
-    devil(svg) {
+    devil(svg, run) {
       const sprout = s => `translate(12px,8px) scale(${s}) translate(-12px,-8px)`;
-      svg.querySelector('.coop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
-      svg.querySelector('.cheat').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
-      svg.querySelector('.horns').animate([{ transform: sprout(0) }, { transform: sprout(0), offset: 0.35 }, { transform: sprout(1.25), offset: 0.8 }, { transform: sprout(1) }], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
-    },
-    // the syringe goes in, the plunger pushes the cheats into the patient, and their frown turns to a smile
-    syringe(svg) {
-      const q = c => svg.querySelector(c), f = { fill: 'forwards' };
-      q('.syr').animate([{ transform: tr(0, 3) }, { transform: tr(7, 3), offset: 0.2 }, { transform: tr(7, 3), offset: 0.62 }, { transform: tr(0, 3) }], { duration: 1900, easing: 'ease-in-out', ...f });
-      q('.plunger').animate([{ transform: tr(0, 0) }, { transform: tr(0, 0), offset: 0.2 }, { transform: tr(15, 0), offset: 0.55 }, { transform: tr(15, 0) }], { duration: 1900, easing: 'ease-in-out', ...f });
-      q('.dose').animate([{ transform: tr(0, 0), opacity: 1 }, { transform: tr(0, 0), opacity: 1, offset: 0.2 }, { transform: tr(14, 0), opacity: 0, offset: 0.55 }, { transform: tr(14, 0), opacity: 0 }], { duration: 1900, easing: 'ease-in-out', ...f });
-      q('.dosed').animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], { duration: 1900, ...f });
-      q('.sad').animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0, offset: 0.85 }, { opacity: 0 }], { duration: 1900, ...f });
-      q('.happy').animate([{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1, offset: 0.9 }, { opacity: 1 }], { duration: 1900, ...f });
+      run.A(svg.querySelector('.coop'), [{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in' });
+      run.A(svg.querySelector('.cheat'), [{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+      run.A(svg.querySelector('.horns'), [{ transform: sprout(0) }, { transform: sprout(0), offset: 0.35 }, { transform: sprout(1.25), offset: 0.8 }, { transform: sprout(1) }], { duration: 1000, easing: 'ease-out' });
     },
     // the unit's edge dissolves, the cells scatter, then they regroup further to the right
-    collective(svg) {
+    collective(svg, run) {
       const cells = [...svg.querySelectorAll('.cell')], edge = svg.querySelector('.edge');
-      const D = Math.min(70, Math.max(0, roomRight(svg) - 4)), from = svg._ciu || 0, to = from ? 0 : D;
-      if (!D && !from) return;
-      edge.animate([{ transform: tr(13 + from, 11), opacity: 1 }, { transform: tr(13 + from, 11), opacity: 0, offset: 0.2 }, { transform: tr(13 + to, 11), opacity: 0, offset: 0.85 }, { transform: tr(13 + to, 11), opacity: 1 }], { duration: 1600, fill: 'forwards' });
+      const D = Math.min(70, Math.max(0, roomRight(svg) - 4)); if (!D) return;
+      run.A(edge, [{ transform: tr(13, 11), opacity: 1 }, { transform: tr(13, 11), opacity: 0, offset: 0.2 }, { transform: tr(13 + D, 11), opacity: 0, offset: 0.85 }, { transform: tr(13 + D, 11), opacity: 1 }], { duration: 1600 });
       cells.forEach((c, i) => {
         const x = +c.dataset.x, y = +c.dataset.y, a = Math.random() * Math.PI * 2;
-        const sx = x * 3 + Math.cos(a) * 5, sy = y * 2.2 + Math.sin(a) * 4, mid = (from + to) / 2;
-        c.animate([
-          { transform: tr(13 + from + x, 11 + y) },
-          { transform: tr(13 + from + sx, 11 + sy, 40), offset: 0.3 },
-          { transform: tr(13 + mid + sx * 0.8 + Math.sin(i) * 3, 11 + sy * 0.8, 120), offset: 0.6 },
-          { transform: tr(13 + to + x, 11 + y, 360) }
-        ], { duration: 1600, delay: i * 30, easing: 'ease-in-out', fill: 'forwards' });
+        const sx = x * 3 + Math.cos(a) * 5, sy = y * 2.2 + Math.sin(a) * 4;
+        run.A(c, [
+          { transform: tr(13 + x, 11 + y) },
+          { transform: tr(13 + sx, 11 + sy, 40), offset: 0.3 },
+          { transform: tr(13 + D / 2 + sx * 0.8 + Math.sin(i) * 3, 11 + sy * 0.8, 120), offset: 0.6 },
+          { transform: tr(13 + D + x, 11 + y, 360) }
+        ], { duration: 1600, delay: i * 30, easing: 'ease-in-out' });
       });
-      svg._ciu = to;
+    },
+    // cheat therapy: the syringe delivers one small cheat; it replicates inside the patient,
+    // the cooperator virus disappears, then the cheats do too, and the patient cheers up
+    syringe(svg, run) {
+      const q = c => svg.querySelector(c), T = 4200, k = ms => ms / T;
+      const o = { duration: T, easing: 'ease-in-out' };
+      run.A(q('.syr'), [{ transform: tr(0, 13) }, { transform: tr(9, 13), offset: k(500) }, { transform: tr(9, 13), offset: k(1050) }, { transform: tr(0, 13), offset: k(1450) }, { transform: tr(0, 13) }], o);
+      run.A(q('.plunger'), [{ transform: tr(0, 0) }, { transform: tr(0, 0), offset: k(500) }, { transform: tr(14, 0), offset: k(1000) }, { transform: tr(14, 0) }], o);
+      run.A(q('.dose'), [{ transform: tr(0, 0), opacity: 1 }, { transform: tr(0, 0), opacity: 1, offset: k(550) }, { transform: tr(17, 0), opacity: 0, offset: k(950) }, { transform: tr(17, 0), opacity: 0 }], o);
+      // the cheat arrives, then copies of it pop up
+      const ch = [0, 1, 2, 3].map(i => q('.ch' + i)), pos = [[60.5, 27.6], [63.6, 24.6], [63.8, 30], [58.4, 30.4]];
+      ch.forEach((c, i) => {
+        const [x, y] = pos[i], t0 = i ? 1500 + (i - 1) * 260 : 900, t1 = t0 + (i ? 260 : 150);
+        run.A(c, [{ opacity: 0, transform: sc(x, y, i ? 0.2 : 1) }, { opacity: 0, transform: sc(x, y, i ? 0.2 : 1), offset: k(t0) }, { opacity: 1, transform: sc(x, y, 1), offset: k(t1) },
+          { opacity: 1, transform: sc(x, y, 1), offset: k(2900) }, { opacity: 0, transform: sc(x, y, 0.4), offset: k(3350) }, { opacity: 0, transform: sc(x, y, 0.4) }], { duration: T });
+      });
+      // the cooperator fades away
+      run.A(q('.coopv'), [{ opacity: 1, transform: sc(70.5, 27.3, 1) }, { opacity: 1, transform: sc(70.5, 27.3, 1), offset: k(2450) }, { opacity: 0, transform: sc(70.5, 27.3, 0.3), offset: k(2850) }, { opacity: 0, transform: sc(70.5, 27.3, 0.3) }], { duration: T });
+      run.A(q('.sad'), [{ opacity: 1 }, { opacity: 1, offset: k(3450) }, { opacity: 0, offset: k(3750) }, { opacity: 0 }], { duration: T });
+      run.A(q('.happy'), [{ opacity: 0 }, { opacity: 0, offset: k(3550) }, { opacity: 1, offset: k(3900) }, { opacity: 1 }], { duration: T });
     }
   };
+  const NO_REVERSE = { syringe: true };
   function resetIcon(svg) {
-    svg.getAnimations ? svg.querySelectorAll('g, path').forEach(g => g.getAnimations().forEach(a => a.cancel())) : 0;
+    if (svg._run) svg._run.timers.forEach(clearTimeout);
+    svg._run = null;
+    svg.querySelectorAll('g, path').forEach(g => g.getAnimations().forEach(a => a.cancel()));
     svg.querySelectorAll('.copy').forEach(c => c.remove());
-    svg._order = null; svg._ciu = 0;
     const one = svg.querySelector('.one'), many = svg.querySelector('.many'); if (one) { one.style.opacity = 1; many.style.opacity = 0; }
   }
   function pubEntry(p) {
@@ -347,8 +391,10 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     app.querySelectorAll('details.pub-item').forEach(d => d.addEventListener('toggle', () => {
       const svg = d.querySelector(':scope > summary .pub-icon.anim'); if (!svg) return;
-      if (!d.open) return resetIcon(svg);
-      if (!calm && ICON_ANIM[svg.dataset.anim]) ICON_ANIM[svg.dataset.anim](svg);
+      const kind = svg.dataset.anim;
+      if (!d.open) return (calm || NO_REVERSE[kind]) ? resetIcon(svg) : reverseIcon(svg, () => resetIcon(svg));
+      resetIcon(svg);
+      if (!calm && ICON_ANIM[kind]) ICON_ANIM[kind](svg, newRun(svg));
     }));
     app.querySelectorAll('[data-widget]').forEach(el => { const w = (window.LeeksWidgets || {})[el.dataset.widget]; if (w) w(el); });
     window.scrollTo(0, 0);
