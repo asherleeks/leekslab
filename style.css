@@ -241,3 +241,9 @@ footer .fine{font-size:var(--fine);color:var(--ink-muted);margin-top:var(--space
 /* join us: everything centred */
 .join-text .prose{text-align:center;margin-left:auto;margin-right:auto}
 .join-text .md-list{list-style-position:inside;padding-left:0}
+
+/* home page: extra-minimal (bigger wordmark, no rule above the footer) */
+body.home .wordmark h1{font-size:68px;letter-spacing:18px;margin-right:-18px}
+body.home footer{border-top:none}
+@media (max-width:700px){body.home .wordmark h1{font-size:48px;letter-spacing:11px;margin-right:-11px}}
+@media (max-width:420px){body.home .wordmark{gap:8px}body.home .wordmark h1{font-size:36px;letter-spacing:7px;margin-right:-7px}body.home .wordmark img{width:28px}}

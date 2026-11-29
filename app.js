@@ -146,7 +146,6 @@
         <p class="dept meta">${esc(s.department)}</p>
         <img class="sun" src="assets/sun-homepage.svg" alt="">
         <p class="tagline">${esc(s.tagline)}</p>
-        <p class="themes">${themesLine(s.themes)}</p>
       </header>`;
   };
   R['social-viruses'] = () => {
