@@ -131,7 +131,7 @@ people:
 # The "You?" card at the end of the people list, from your recruitment slide.
 people_you:
   label: You?
-  link_text: how to join the lab
+  link_text: How to join the lab
 
 # Former lab members: shown in an expandable "Former lab members" section
 # under the people list. For each person, include:
