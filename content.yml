@@ -39,21 +39,21 @@ social_viruses:
       label: TED talk
       title: The social lives of viruses
       by: Asher Leeks
-      date: 7 October 2025
+      date: 7th October 2025
       url: https://www.youtube.com/watch?v=t3hjnRL5y7E
       image: images/social-ted.jpg
     - kind: article
       label: Quanta Magazine
       title: Viruses Finally Reveal Their Complex Social Life
       by: Carl Zimmer
-      date: 11 April 2024
+      date: 11th April 2024
       url: https://www.quantamagazine.org/viruses-finally-reveal-their-complex-social-life-20240411/
       image: images/social-quanta.jpg
     - kind: paper
       label: Review paper
       title: Open questions in the social lives of viruses
       by: Leeks et al., Journal of Evolutionary Biology
-      date: 17 November 2023
+      date: 17th November 2023
       url: https://onlinelibrary.wiley.com/doi/full/10.1111/jeb.14203
       image: images/social-review.jpg
 
@@ -359,19 +359,19 @@ publications:
 # Only the newest three news items show; the rest sit behind this button.
 news_more_label: "Older news"
 news:
-  - date: 30 October 2026
+  - date: 30th October 2026
     text: "We made a pumpkin based on Joe McKellar and Karim Majzoub’s spooky discovery that deltaviruses spread as viral ‘trojan horses’. Unfortunately, our pumpkin did not place at the BRC’s annual pumpkin-carving competition :( Next year!"
     link_text: trojan horses              # these words in the text become a link
     link_url: https://www.cell.com/cell/fulltext/S0092-8674(26)00165-0
     photo: images/news-2026-10-30-pumpkin.jpg
     photo_full: true          # show the whole photo, uncropped
-  - date: 17 September 2026
+  - date: 17th September 2026
     text: "We’re very grateful to receive a Peter Wall legacy award, to begin to apply sociovirology to tackle problems in the BC wine industry. For more details, see here."
     link_text: see here
     link_url: https://zoology.ubc.ca/article/news/asher-leeks-team-awarded-2026-wall-research-team-faculty-award
     photo: images/news-2026-09-17-wall-award.jpg
     photo_wide: true          # show the photo wider than a thumbnail
-  - date: 4–8 August 2026
+  - date: 4th–8th August 2026
     text: "We hosted the social lives of viruses! It was such a pleasure to host more than 100 sociovirologists at UBC this August. This was the biggest social viruses meeting to date, and we are looking forward to hosting more of these at UBC in the future... Many thanks to CIHR, UBC, and the Gordon & Betty Moore Foundation for generous funding."
     link_text: social lives of viruses
     link_url: https://socialviruses.zoology.ubc.ca
@@ -386,22 +386,22 @@ news:
       - images/news-2026-08-slv-7.jpg
       - images/news-2026-08-slv-8.jpg
       - images/news-2026-08-slv-9.jpg
-  - date: 11 March 2026
+  - date: 11th March 2026
     text: "The first (of hopefully many...) Leeks lab & friends ski trips."
     photo: images/news-2026-03-11-ski.jpg
-  - date: 13 February 2026
+  - date: 13th February 2026
     text: "We baked a cake for Darwin. The design is based on Darwin’s classic experiment measuring the rate at which a stone is buried due to the action of earthworms under soil. Unfortunately, stiff competition (and our emphasis on design over taste...) prevented us from winning the Zoology department’s Darwin birthday cake competition :( Planning has begun for next year..."
     photos:
       - images/news-2026-02-13-darwin-cake-1.jpg
       - images/news-2026-02-13-darwin-cake-2.jpg
-  - date: 31 October 2025
+  - date: 31st October 2025
     text: "“Trick or cheat!” Our lab’s first entry into the Zoology department’s annual pumpkin-carving competition."
     photo: images/news-2025-10-31-pumpkins.jpg
-  - date: 17 September 2025
+  - date: 17th September 2025
     text: "Asher speaks about social viruses at the opening of the new wing of the Biodiversity Research Centre."
     link_text: Asher speaks about social viruses at the opening of the new wing of the Biodiversity Research Centre
     link_url: https://ubc.ca.panopto.com/Panopto/Pages/Viewer.aspx?id=0a29062c-49b7-430e-a53a-b370017a8351
-  - date: 1 March 2025
+  - date: 1st March 2025
     text: "The Leeks Lab opens at UBC!"
     photo: images/news-2026-03-01-lab-opens.jpg
 
