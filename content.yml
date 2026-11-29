@@ -33,7 +33,7 @@ home:
 social_viruses:
   blurb: |
     Sociovirology is a growing scientific field that centres the role of molecular virus-virus interactions in driving disease outcomes and viral population dynamics. Sociovirologists study how the evolution of each virus depends on what other viruses sharing its host are doing, not just on its own strategy. The central claim in sociovirology is that virus-virus interactions follow similar evolutionary rules as social interactions elsewhere in nature. For a human, or a bird, or a mammal, a social interaction might involve a behaviour: you can choose whether to cooperate or to defect. For viruses, social interactions are instead molecular: the genome of the virus determines whether it is a cooperator or a cheat, and the rules of social evolution govern which ones wins.... what are those rules?
-  more_title: find out more...
+  more_title: Find out more...
   links:
     - kind: talk
       label: TED talk
