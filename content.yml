@@ -17,7 +17,7 @@
 site:
   name: Leeks Lab
   department: UBC Zoology
-  department_url: https://www.zoology.ubc.ca/
+  department_url: https://zoology.ubc.ca/person/asher-leeks
   tagline: we study the social lives of viruses
   themes: [theory, experiment, data]
   email: "[lab email]"
