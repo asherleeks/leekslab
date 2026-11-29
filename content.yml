@@ -45,18 +45,21 @@ social_viruses:
       by: Asher Leeks
       date: 7 October 2025
       url: https://www.youtube.com/watch?v=t3hjnRL5y7E
+      image: images/social-ted.jpg
     - kind: article
       label: Quanta Magazine
       title: Viruses Finally Reveal Their Complex Social Life
       by: Carl Zimmer
       date: 11 April 2024
       url: https://www.quantamagazine.org/viruses-finally-reveal-their-complex-social-life-20240411/
+      image: images/social-quanta.jpg
     - kind: paper
       label: Review paper
       title: Open questions in the social lives of viruses
       by: Leeks et al., Journal of Evolutionary Biology
       date: "2023"
       url: https://onlinelibrary.wiley.com/doi/full/10.1111/jeb.14203
+      image: images/social-review.jpg
 
 # ---------------------------------------------------------- RESEARCH
 research:

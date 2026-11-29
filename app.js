@@ -154,7 +154,7 @@
       ${divider}
       <section class="wrap"><h2 class="sec-title">${esc(v.more_title)}</h2>
       <div class="three">${(v.links || []).map(l => `<a class="more-card" href="${esc(l.url)}">
-        <figure class="frame"><div class="slot icon">${linkIcon(l.kind)}</div></figure>
+        <figure class="frame">${l.image ? `<img class="thumb" src="${esc(l.image)}" alt="">` : `<div class="slot icon">${linkIcon(l.kind)}</div>`}</figure>
         <p class="meta">${esc(l.label)} · ${t(l.date)}</p>
         <h3>${t(l.title)}</h3><p class="meta">${esc(l.by)}</p></a>`).join('')}</div></section>`;
   };
