@@ -84,37 +84,149 @@
     const genome = (cx, cy, s, col) => `<path d="M${cx - 3*s} ${cy - 4*s} C ${cx + 3*s} ${cy - 2*s}, ${cx - 3*s} ${cy + 2*s}, ${cx + 3*s} ${cy + 4*s}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`;
     const edges = (pts, cols) => pts.map((p, i) => { const q = pts[(i + 1) % 6]; return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${cols[i]}" stroke-width="1.8" stroke-linecap="round"/>`; }).join('');
     let svg = '', w = 0;
+    // animated icons: each moving part is a <g> drawn around (0,0) and placed with a CSS transform
+    const at = (x, y) => `style="transform:translate(${x}px,${y}px)"`;
+    let anim = '';
     if (kind === 'multipartite') {
-      w = 62; [B, O, D].forEach((col, i) => { const cx = 10 + i * 21; svg += poly(hx(cx, 11, 9), B, '#fff') + genome(cx, 11, 1, col); });
+      w = 62; anim = kind;
+      [B, O, D].forEach((col, i) => { svg += `<g class="v" ${at(10 + i * 21, 11)}>${poly(hx(0, 0, 9), B, '#fff') + genome(0, 0, 1, col)}</g>`; });
     } else if (kind === 'collective') {
-      w = 26; const r = 4.4, dx = r * Math.sqrt(3), cx = 13, cy = 11;
-      svg += poly(hx(cx, cy, 12.5), B, '#eef4fb', 1.2);
-      [[0, 0], [dx, 0], [-dx, 0], [dx / 2, -r * 1.5], [-dx / 2, -r * 1.5], [dx / 2, r * 1.5], [-dx / 2, r * 1.5]].forEach(([x, y]) => svg += poly(hx(cx + x, cy + y, r - 0.4), B, '#fff', 1.1));
+      w = 26; anim = kind; const r = 3.65;
+      svg += `<g class="edge" ${at(13, 11)}><path d="M${CIU_EDGE(r, 1.3)}Z" fill="#eef4fb" stroke="${B}" stroke-width="1.3" stroke-linejoin="round"/></g>`;
+      CIU_CELLS(r).forEach(([x, y]) => svg += `<g class="cell" data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" ${at(13 + x, 11 + y)}>${poly(hx(0, 0, r - 0.5), B, '#fff', 1.05)}</g>`);
     } else if (kind === 'coinfection') {
-      w = 42; const h1 = hx(10, 11, 9), h2 = hx(31, 11, 9);
-      svg += poly(h1, 'none', '#fff', 0) + edges(h1, [B, B, O, O, O, B]) + genome(10, 11, 1, B);
-      svg += poly(h2, 'none', '#fff', 0) + edges(h2, [O, O, B, B, B, O]) + genome(31, 11, 1, O);
+      w = 42; anim = kind; const h = hx(0, 0, 9);
+      svg += `<g class="v" data-k="0" ${at(10, 11)}>${poly(h, 'none', '#fff', 0) + edges(h, [B, B, O, O, O, B]) + genome(0, 0, 1, B)}</g>`;
+      svg += `<g class="v" data-k="1" ${at(31, 11)}>${poly(h, 'none', '#fff', 0) + edges(h, [O, O, B, B, B, O]) + genome(0, 0, 1, O)}</g>`;
     } else if (kind === 'openbook') {
-      w = 34; const N = '#09345f';
-      svg += `<path d="M17 5 C 12 2.5, 6 2.5, 2 4 V 19 C 6 17.5, 12 17.5, 17 20 Z" fill="#fff" stroke="${N}" stroke-width="1.3" stroke-linejoin="round"/>`;
-      svg += `<path d="M17 5 C 22 2.5, 28 2.5, 32 4 V 19 C 28 17.5, 22 17.5, 17 20 Z" fill="#fff" stroke="${N}" stroke-width="1.3" stroke-linejoin="round"/>`;
+      w = 34; anim = kind; const N = '#09345f';
+      svg += `<g class="lp"><path d="M17 5 C 12 2.5, 6 2.5, 2 4 V 19 C 6 17.5, 12 17.5, 17 20 Z" fill="#fff" stroke="${N}" stroke-width="1.3" stroke-linejoin="round"/>`;
       [8, 11, 14].forEach(y => svg += `<line x1="5" y1="${y}" x2="14" y2="${y - 0.6}" stroke="#aebfde" stroke-width="1"/>`);
-      svg += poly(hx(24.5, 11.5, 4.6), B, '#fff', 1.4);
+      svg += `</g><g class="rp"><path d="M17 5 C 22 2.5, 28 2.5, 32 4 V 19 C 28 17.5, 22 17.5, 17 20 Z" fill="#fff" stroke="${N}" stroke-width="1.3" stroke-linejoin="round"/>`;
+      svg += `<g class="one">${poly(hx(24.5, 11.5, 4.6), B, '#fff', 1.4)}</g>`;
+      // after reopening: many viruses of different sizes and shapes
+      svg += `<g class="many" style="opacity:0">${poly(hx(22.2, 8.4, 2.9), B, '#fff', 1.2)}${poly(hx(28.4, 7.2, 1.7), O, '#fff', 1)}`
+        + `<circle cx="28" cy="13.2" r="1.9" fill="#fff" stroke="${B}" stroke-width="1"/>`
+        + `<rect x="19.6" y="13.6" width="5.4" height="2.2" rx="1.1" fill="#fff" stroke="${D}" stroke-width="1" transform="rotate(-20 22.3 14.7)"/>`
+        + `<polygon points="29.6,15.4 31.2,18.1 28,18.1" fill="#fff" stroke="${O}" stroke-width="0.9" stroke-linejoin="round"/>${poly(hx(24.2, 17.2, 1.2), B, '#fff', 0.9)}</g></g>`;
     } else if (kind === 'devil') {
-      w = 24; const h = hx(12, 13, 8);
-      svg += `<path d="M7.2 7.6 L 6 1.8 L 9.6 5.4 Z" fill="${D}"/><path d="M16.8 7.6 L 18 1.8 L 14.4 5.4 Z" fill="${D}"/>`;
-      svg += poly(h, O, '#fff', 1.8) + genome(12, 13, 0.9, O);
+      w = 24; anim = kind; const h = hx(12, 13, 8);
+      // closed: an ordinary blue cooperator; opened: it turns into the horned cheat
+      svg += `<g class="coop">${poly(h, B, '#fff', 1.8) + genome(12, 13, 0.9, B)}</g>`;
+      svg += `<g class="cheat" style="opacity:0"><g class="horns"><path d="M7.2 7.6 L 6 1.8 L 9.6 5.4 Z" fill="${D}"/><path d="M16.8 7.6 L 18 1.8 L 14.4 5.4 Z" fill="${D}"/></g>${poly(h, O, '#fff', 1.8) + genome(12, 13, 0.9, O)}</g>`;
     } else if (kind === 'syringe') {
-      w = 48; const N = '#09345f';
-      svg += `<line x1="1" y1="11" x2="6" y2="11" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="7" x2="1" y2="15" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/>`;
-      svg += `<line x1="6" y1="11" x2="11" y2="11" stroke="${N}" stroke-width="1.4"/>`;
+      w = 72; anim = kind; const N = '#09345f';
+      // the syringe (moved down 3px so the needle meets the person's shoulder)
+      svg += `<g class="syr" style="transform:translate(0px,3px)">`;
       svg += `<rect x="11" y="5.5" width="24" height="11" rx="1.5" fill="#fff" stroke="${N}" stroke-width="1.4"/>`;
+      svg += `<g class="dose">${poly(hx(23, 11, 3.6), O, 'none', 1.4) + poly(hx(29.5, 11, 2.2), O, 'none', 1.1)}</g>`;
+      svg += `<g class="plunger"><line x1="1" y1="11" x2="6" y2="11" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="7" x2="1" y2="15" stroke="${N}" stroke-width="1.6" stroke-linecap="round"/><line x1="6" y1="11" x2="12.5" y2="11" stroke="${N}" stroke-width="1.4"/><line x1="13" y1="7" x2="13" y2="15" stroke="${N}" stroke-width="1.6"/></g>`;
       svg += `<line x1="11" y1="3.5" x2="11" y2="18.5" stroke="${N}" stroke-width="1.4"/>`;
-      svg += `<path d="M35 8.5 L 38 9.6 V 12.4 L 35 13.5" fill="none" stroke="${N}" stroke-width="1.3"/><line x1="38" y1="11" x2="47" y2="11" stroke="${N}" stroke-width="1.1" stroke-linecap="round"/>`;
-      svg += poly(hx(23, 11, 3.6), O, 'none', 1.4) + poly(hx(29.5, 11, 2.2), O, 'none', 1.1);
+      svg += `<path d="M35 8.5 L 38 9.6 V 12.4 L 35 13.5" fill="none" stroke="${N}" stroke-width="1.3"/><line x1="38" y1="11" x2="47" y2="11" stroke="${N}" stroke-width="1.1" stroke-linecap="round"/></g>`;
+      // the patient: head and shoulders, sad until treated
+      svg += `<path d="M51.5 22 C 51.5 13, 70.5 13, 70.5 22" fill="#fff" stroke="${N}" stroke-width="1.3"/>`;
+      svg += `<circle cx="61" cy="6" r="4.2" fill="#fff" stroke="${N}" stroke-width="1.3"/><circle cx="59.5" cy="5" r="0.55" fill="${N}"/><circle cx="62.5" cy="5" r="0.55" fill="${N}"/>`;
+      svg += `<path class="sad" d="M59 8.6 Q 61 7.1 63 8.6" fill="none" stroke="${N}" stroke-width="1" stroke-linecap="round"/>`;
+      svg += `<path class="happy" d="M59 7.3 Q 61 9.2 63 7.3" fill="none" stroke="${N}" stroke-width="1" stroke-linecap="round" style="opacity:0"/>`;
+      svg += `<g class="dosed" style="opacity:0">${poly(hx(57.5, 18.6, 1.5), O, '#fff', 0.9) + poly(hx(62.6, 17.4, 1.5), O, '#fff', 0.9) + poly(hx(65.6, 19.8, 1.2), O, '#fff', 0.9)}</g>`;
     } else return '';
-    return `<svg class="pub-icon" width="${w}" height="22" viewBox="0 0 ${w} 22" aria-hidden="true">${svg}</svg>`;
+    return `<svg class="pub-icon${anim ? ' anim' : ''}" ${anim ? `data-anim="${anim}"` : ''} width="${w}" height="22" viewBox="0 0 ${w} 22" aria-hidden="true">${svg}</svg>`;
   };
+  // collective infectious unit: seven packed cells, and an edge that hugs the whole cluster
+  const CIU_CELLS = r => { const dx = r * Math.sqrt(3); return [[0, 0], [dx, 0], [-dx, 0], [dx / 2, -r * 1.5], [-dx / 2, -r * 1.5], [dx / 2, r * 1.5], [-dx / 2, r * 1.5]]; };
+  // the edge: one flat-topped hexagon (turned 30° to the cells) that encloses the whole cluster with a margin
+  const CIU_EDGE = (r, m) => {
+    let ap = 0; CIU_CELLS(r).forEach(([cx, cy]) => { for (let k = 0; k < 6; k++) { const a = Math.PI / 180 * (60 * k - 90), x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); for (let j = 0; j < 6; j++) { const n = Math.PI / 180 * (60 * j + 30); ap = Math.max(ap, x * Math.cos(n) + y * Math.sin(n)); } } });
+    const R = (ap + m) / Math.cos(Math.PI / 6);
+    return [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 180 * 60 * k; return `${(R * Math.cos(a)).toFixed(2)},${(R * Math.sin(a)).toFixed(2)}`; }).join(' L');
+  };
+
+  /* ---------------- icon animations (play when a paper is opened) ---------------- */
+  const tr = (x, y, rot = 0) => `translate(${x}px,${y}px) rotate(${rot}deg)`;
+  const roomRight = svg => { const sm = svg.closest('summary'); return Math.max(0, sm.getBoundingClientRect().right - svg.getBoundingClientRect().right - 6); };
+  const ICON_ANIM = {
+    // the three segments swap places a few times and settle in a new random order
+    multipartite(svg) {
+      const vs = [...svg.querySelectorAll('.v')], X = [10, 31, 52];
+      let order = svg._order || [0, 1, 2];
+      const shuffle = () => { let o; do { o = [...order].sort(() => Math.random() - 0.5); } while (o.join() === order.join()); return o; };
+      for (let step = 0; step < 3; step++) setTimeout(() => {
+        const next = shuffle();
+        vs.forEach((v, i) => {
+          const a = X[order.indexOf(i)], b = X[next.indexOf(i)];
+          if (a === b) return;
+          const lift = a < b ? -5 : 5;
+          v.animate([{ transform: tr(a, 11) }, { transform: tr((a + b) / 2, 11 + lift) }, { transform: tr(b, 11) }], { duration: 380, easing: 'ease-in-out', fill: 'forwards' });
+        });
+        order = next; svg._order = order;
+      }, step * 430);
+    },
+    // copies of the two virions tumble off to the right and bounce along, so there are more of them
+    coinfection(svg) {
+      svg.querySelectorAll('.copy').forEach(c => c.remove());
+      const src = [...svg.querySelectorAll('.v')], n = Math.min(4, Math.floor(roomRight(svg) / 21));
+      for (let k = 0; k < n; k++) {
+        const c = src[k % 2].cloneNode(true); c.classList.add('copy'); svg.appendChild(c);
+        const x0 = 31, x1 = 52 + 21 * k, hops = 2 + k;
+        const frames = [];
+        for (let j = 0; j <= hops * 2; j++) {
+          const t = j / (hops * 2), h = j % 2 ? -9 * Math.pow(0.7, (j - 1) / 2) : 0;
+          frames.push({ transform: tr(x0 + (x1 - x0) * t, 11 + h, 360 * t * (1 + k * 0.5)), offset: t });
+        }
+        c.style.transform = tr(x0, 11); c.style.opacity = 0;
+        c.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1 }], { duration: 500 + hops * 260, delay: k * 220, fill: 'forwards' });
+        c.animate(frames, { duration: 500 + hops * 260, delay: k * 220, easing: 'linear', fill: 'forwards' });
+      }
+    },
+    // the book shuts and opens again; its one virus has become many, of different sizes and shapes
+    openbook(svg) {
+      const pages = [...svg.querySelectorAll('.lp, .rp')], one = svg.querySelector('.one'), many = svg.querySelector('.many');
+      const fold = sc => `translate(17px,0px) scaleX(${sc}) translate(-17px,0px)`;
+      pages.forEach(g => g.animate([{ transform: fold(1) }, { transform: fold(0.04), offset: 0.4 }, { transform: fold(0.04), offset: 0.55 }, { transform: fold(1) }], { duration: 1300, easing: 'ease-in-out' }));
+      setTimeout(() => { one.style.opacity = 0; many.style.opacity = 1; }, 1300 * 0.47);
+    },
+    // the cooperator turns into a cheat, and its horns sprout
+    devil(svg) {
+      const sprout = s => `translate(12px,8px) scale(${s}) translate(-12px,-8px)`;
+      svg.querySelector('.coop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
+      svg.querySelector('.cheat').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
+      svg.querySelector('.horns').animate([{ transform: sprout(0) }, { transform: sprout(0), offset: 0.35 }, { transform: sprout(1.25), offset: 0.8 }, { transform: sprout(1) }], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+    },
+    // the syringe goes in, the plunger pushes the cheats into the patient, and their frown turns to a smile
+    syringe(svg) {
+      const q = c => svg.querySelector(c), f = { fill: 'forwards' };
+      q('.syr').animate([{ transform: tr(0, 3) }, { transform: tr(7, 3), offset: 0.2 }, { transform: tr(7, 3), offset: 0.62 }, { transform: tr(0, 3) }], { duration: 1900, easing: 'ease-in-out', ...f });
+      q('.plunger').animate([{ transform: tr(0, 0) }, { transform: tr(0, 0), offset: 0.2 }, { transform: tr(15, 0), offset: 0.55 }, { transform: tr(15, 0) }], { duration: 1900, easing: 'ease-in-out', ...f });
+      q('.dose').animate([{ transform: tr(0, 0), opacity: 1 }, { transform: tr(0, 0), opacity: 1, offset: 0.2 }, { transform: tr(14, 0), opacity: 0, offset: 0.55 }, { transform: tr(14, 0), opacity: 0 }], { duration: 1900, easing: 'ease-in-out', ...f });
+      q('.dosed').animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], { duration: 1900, ...f });
+      q('.sad').animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0, offset: 0.85 }, { opacity: 0 }], { duration: 1900, ...f });
+      q('.happy').animate([{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1, offset: 0.9 }, { opacity: 1 }], { duration: 1900, ...f });
+    },
+    // the unit's edge dissolves, the cells scatter, then they regroup further to the right
+    collective(svg) {
+      const cells = [...svg.querySelectorAll('.cell')], edge = svg.querySelector('.edge');
+      const D = Math.min(70, Math.max(0, roomRight(svg) - 4)), from = svg._ciu || 0, to = from ? 0 : D;
+      if (!D && !from) return;
+      edge.animate([{ transform: tr(13 + from, 11), opacity: 1 }, { transform: tr(13 + from, 11), opacity: 0, offset: 0.2 }, { transform: tr(13 + to, 11), opacity: 0, offset: 0.85 }, { transform: tr(13 + to, 11), opacity: 1 }], { duration: 1600, fill: 'forwards' });
+      cells.forEach((c, i) => {
+        const x = +c.dataset.x, y = +c.dataset.y, a = Math.random() * Math.PI * 2;
+        const sx = x * 3 + Math.cos(a) * 5, sy = y * 2.2 + Math.sin(a) * 4, mid = (from + to) / 2;
+        c.animate([
+          { transform: tr(13 + from + x, 11 + y) },
+          { transform: tr(13 + from + sx, 11 + sy, 40), offset: 0.3 },
+          { transform: tr(13 + mid + sx * 0.8 + Math.sin(i) * 3, 11 + sy * 0.8, 120), offset: 0.6 },
+          { transform: tr(13 + to + x, 11 + y, 360) }
+        ], { duration: 1600, delay: i * 30, easing: 'ease-in-out', fill: 'forwards' });
+      });
+      svg._ciu = to;
+    }
+  };
+  function resetIcon(svg) {
+    svg.getAnimations ? svg.querySelectorAll('g, path').forEach(g => g.getAnimations().forEach(a => a.cancel())) : 0;
+    svg.querySelectorAll('.copy').forEach(c => c.remove());
+    svg._order = null; svg._ciu = 0;
+    const one = svg.querySelector('.one'), many = svg.querySelector('.many'); if (one) { one.style.opacity = 1; many.style.opacity = 0; }
+  }
   function pubEntry(p) {
     let sum = esc(p.summary);
     if (!p.authors) sum = linkify(sum, 'here', p.url);
@@ -232,6 +344,12 @@
       window._slideTimers.push(setInterval(() => { if (hover) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 5000));
     });
     app.querySelectorAll('details.pub-group, details.pub-item, details.news-more').forEach(d => d.addEventListener('toggle', () => { if (d.open) window.dispatchEvent(new Event('resize')); }));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    app.querySelectorAll('details.pub-item').forEach(d => d.addEventListener('toggle', () => {
+      const svg = d.querySelector(':scope > summary .pub-icon.anim'); if (!svg) return;
+      if (!d.open) return resetIcon(svg);
+      if (!calm && ICON_ANIM[svg.dataset.anim]) ICON_ANIM[svg.dataset.anim](svg);
+    }));
     app.querySelectorAll('[data-widget]').forEach(el => { const w = (window.LeeksWidgets || {})[el.dataset.widget]; if (w) w(el); });
     window.scrollTo(0, 0);
   }

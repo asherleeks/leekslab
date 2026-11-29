@@ -250,3 +250,7 @@ body.home footer{border-top:none}
 
 /* Social Viruses cards: photo thumbnails */
 .more-card .thumb{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* animated paper icons: parts move with CSS transforms and may travel past the icon's box */
+.pub-icon.anim{overflow:visible}
+.pub-icon.anim g{transform-box:view-box;transform-origin:0 0}
