@@ -254,3 +254,8 @@ body.home footer{border-top:none}
 /* animated paper icons: parts move with CSS transforms and may travel past the icon's box */
 .pub-icon.anim{overflow:visible}
 .pub-icon.anim g,.pub-icon.anim rect{transform-box:view-box;transform-origin:0 0}
+
+/* People: offset blue hexagon outline behind each picture (option B1) */
+.pic-wrap{position:relative;width:141px;height:161px;margin-bottom:var(--space-2)}
+.pic-wrap .pic{position:relative;margin-bottom:0}
+.pic-offset{position:absolute;left:9px;top:9px;width:132px;height:152px;overflow:visible}

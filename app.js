@@ -394,27 +394,29 @@
     return pageHead('Research') + `${r.intro ? `<section class="wrap"><div class="prose"><p>${t(r.intro)}</p></div></section>` : ''}
       <section class="wrap three">${(r.themes || []).map(th => `<div class="theme">${frameFig(th)}<h3>${esc(th.title.charAt(0).toUpperCase() + th.title.slice(1))}</h3><p>${t(th.text)}</p></div>`).join('')}</section>`;
   };
+  // People photos: a thin cooperator-blue hexagon outline, offset down and to the right, behind each picture
+  const picFrame = inner => `<div class="pic-wrap"><svg class="pic-offset" viewBox="0 0 132 152" aria-hidden="true"><polygon points="66,1 131,38.5 131,113.5 66,151 1,113.5 1,38.5" fill="none" stroke="#0a6d9a" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>${inner}</div>`;
   R.people = () => {
     const card = p => {
       const ini = p.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
-      return `<div class="person"><div class="pic">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(ini)}</div>
+      return `<div class="person">${picFrame(`<div class="pic">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(ini)}</div>`)}
         <h3>${esc(p.name)}</h3><p class="meta">${esc(p.role)}</p><p>${t(p.bio)}</p>
         ${p.links ? `<p class="links">${p.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</p>` : ''}</div>`;
     };
     const former = p => {
       const ini = /^\[/.test(p.name) ? '' : p.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
       const now = p.now_url ? `<a href="${esc(p.now_url)}">${t(p.now)}</a>` : t(p.now);
-      return `<div class="person"><div class="pic">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(ini)}</div>
+      return `<div class="person">${picFrame(`<div class="pic">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(ini)}</div>`)}
         <h3>${t(p.name)}</h3><p class="meta">${t(p.dates)}</p><p>${t(p.text)}</p><p class="meta">${now}</p></div>`;
     };
     const alumni = C.alumni && C.alumni.length ? `<details class="former"><summary><h2>Former lab members</h2></summary>
         <div class="people">${C.alumni.map(former).join('')}</div></details>` : '';
     const y = C.people_you;
-    const you = y ? `<div class="person you"><a class="pic" href="#join" aria-label="${esc(y.link_text)}">
+    const you = y ? `<div class="person you">${picFrame(`<a class="pic" href="#join" aria-label="${esc(y.link_text)}">
         <svg viewBox="0 0 132 152" aria-hidden="true"><circle cx="66" cy="58" r="22" fill="#fff" stroke="#09345f" stroke-width="2"/>
         <circle cx="58" cy="54" r="2.6" fill="#09345f"/><circle cx="74" cy="54" r="2.6" fill="#09345f"/>
         <path d="M55 64 q11 10 22 0" fill="none" stroke="#09345f" stroke-width="2" stroke-linecap="round"/>
-        <path d="M40 152 V100 q0 -12 26 -12 q26 0 26 12 V152" fill="#fff" stroke="#09345f" stroke-width="2"/></svg></a>
+        <path d="M40 152 V100 q0 -12 26 -12 q26 0 26 12 V152" fill="#fff" stroke="#09345f" stroke-width="2"/></svg></a>`)}
         <h3 class="you-label">${esc(y.label)}</h3><p><a href="#join">${esc(y.link_text)}</a></p></div>` : '';
     return pageHead('People') + `<section class="wrap"><div class="people">${(C.people || []).map(card).join('')}${you}</div>${alumni}</section>`;
   };
