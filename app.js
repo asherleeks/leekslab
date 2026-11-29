@@ -114,6 +114,28 @@
       // closed: an ordinary blue cooperator; opened: it turns into the horned cheat
       svg += `<g class="coop">${poly(h, B, '#fff', 1.8) + genome(12, 13, 0.9, B)}</g>`;
       svg += `<g class="cheat" style="opacity:0"><g class="horns"><path d="M7.2 7.6 L 6 1.8 L 9.6 5.4 Z" fill="${D}"/><path d="M16.8 7.6 L 18 1.8 L 14.4 5.4 Z" fill="${D}"/></g>${poly(h, O, '#fff', 1.8) + genome(12, 13, 0.9, O)}</g>`;
+    } else if (kind === 'symbionts') {
+      // a host cell (minimal capsule) with teal symbionts inside; it can split into two daughter cells
+      w = 42; anim = kind; const N = '#09345f', T = '#39b9c4';
+      const cap = (x0, x1, cls, op = 1) => `<rect class="${cls}" x="${x0}" y="4" width="${x1 - x0}" height="14" rx="7" fill="#fff" stroke="${N}" stroke-width="1.3" ${op < 1 ? `style="opacity:${op}"` : ''}/>`;
+      const sym = (x, y, cls = '', hidden = false) => `<g class="sym ${cls}" style="transform:translate(${x}px,${y}px)${hidden ? ';opacity:0' : ''}"><circle r="1.9" fill="${T}"/></g>`;
+      const L = [[6.5, 11], [13, 8.5]], Lc = [[9.5, 14.5], [14.5, 13.5]];
+      svg += `<g class="d1g">${cap(1, 19, 'd1r', 0)}</g>`;
+      svg += `<g class="d2g" style="transform:translate(0px,0px)">${cap(19, 37, 'd2r', 0)}</g>`;
+      svg += cap(1, 37, 'host');
+      L.forEach(([x, y]) => svg += sym(x, y, 'l'));
+      Lc.forEach(([x, y], i) => svg += sym(x, y, 'l new n' + i, true));
+      L.forEach(([x, y]) => svg += sym(x + 18, y, 'r'));
+      Lc.forEach(([x, y], i) => svg += sym(x + 18, y, 'r new n' + (i + 2), true));
+    } else if (kind === 'coins') {
+      // a virus that gives away gold coins
+      w = 44; anim = kind; const G = '#d9a521', GD = '#9a6f05';
+      svg += `<g class="vir">${poly(hx(10, 11, 9), B, '#fff') + genome(10, 11, 1, B)}</g>`;
+      [0, 1, 2, 3, 4].forEach(i => svg += `<g class="coin c${i}" style="opacity:0;transform:translate(12px,11px)"><ellipse rx="3" ry="1.4" fill="${G}" stroke="${GD}" stroke-width="0.8"/></g>`);
+    } else if (kind === 'spin') {
+      // a virion that spins up very fast and winds down
+      w = 22; anim = kind;
+      svg += `<g class="vir" style="transform:translate(11px,11px)">${poly(hx(0, 0, 9), B, '#fff') + genome(0, 0, 1, B)}</g>`;
     } else if (kind === 'syringe') {
       w = 80; H = 32; anim = kind; const N = '#09345f';
       // the syringe, holding one small cheat (drawn 13px lower so the needle meets the person's shoulder)
@@ -242,6 +264,44 @@
         ], { duration: 1600, delay: i * 30, easing: 'ease-in-out' });
       });
     },
+    // the symbionts multiply inside the host, then the host cell divides into two daughters
+    symbionts(svg, run) {
+      const q = c => svg.querySelector(c), k = ms => ms / 1900, o = { duration: 1900, easing: 'ease-in-out' };
+      svg.querySelectorAll('.sym.new').forEach((g, i) => {
+        const t = g.style.transform, t0 = 150 + i * 120;
+        run.A(g, [{ opacity: 0, transform: t + ' scale(0.2)' }, { opacity: 0, transform: t + ' scale(0.2)', offset: k(t0) }, { opacity: 1, transform: t + ' scale(1.25)', offset: k(t0 + 220) }, { opacity: 1, transform: t + ' scale(1)', offset: k(t0 + 320) }, { opacity: 1, transform: t + ' scale(1)' }], { duration: 1900 });
+      });
+      // the cell pinches in two, then the daughters drift apart (the right one takes its symbionts with it)
+      run.A(q('.host'), [{ opacity: 1 }, { opacity: 1, offset: k(850) }, { opacity: 0, offset: k(1150) }, { opacity: 0 }], o);
+      ['.d1r', '.d2r'].forEach(c => run.A(q(c), [{ opacity: 0 }, { opacity: 0, offset: k(850) }, { opacity: 1, offset: k(1150) }, { opacity: 1 }], o));
+      const apart = [{ transform: tr(0, 0) }, { transform: tr(0, 0), offset: k(1150) }, { transform: tr(4, 0) }];
+      run.A(q('.d2g'), apart, o);
+      svg.querySelectorAll('.sym.r').forEach(g => { const t = g.style.transform; run.A(g, [{ transform: t }, { transform: t, offset: k(1150) }, { transform: t + ' translate(4px,0px)' }], o); });
+    },
+    // a few gold coins pop out of the virus and land in a little pile to its right
+    coins(svg, run) {
+      const pile = [[29, 19.6], [35.5, 19.6], [32.2, 17.7], [38.6, 17.7], [35.4, 15.8]];
+      svg.querySelectorAll('.coin').forEach((c, i) => {
+        const [x, y] = pile[i], t0 = i * 230, D = 1600;
+        run.A(c, [
+          { opacity: 0, transform: `translate(12px,11px) scale(0.4, 1.6)` },
+          { opacity: 1, transform: `translate(${(12 + x) / 2}px,${1 - i * 0.4}px) scale(0.9, 2)`, offset: 0.4 },
+          { opacity: 1, transform: `translate(${x}px,${y}px) scale(1, 1)`, offset: 0.8, easing: 'ease-out' },
+          { opacity: 1, transform: `translate(${x}px,${y - 1.2}px) scale(1, 1)`, offset: 0.9 },
+          { opacity: 1, transform: `translate(${x}px,${y}px) scale(1, 1)` }
+        ], { duration: 650, delay: t0, easing: 'ease-in' });
+      });
+    },
+    // the virion spins up very fast, then winds down and settles with a little wobble
+    spin(svg, run) {
+      run.A(svg.querySelector('.vir'), [
+        { transform: tr(11, 11, 0), easing: 'cubic-bezier(.55,0,.75,.4)' },
+        { transform: tr(11, 11, 1440), offset: 0.35, easing: 'linear' },
+        { transform: tr(11, 11, 3240), offset: 0.6, easing: 'cubic-bezier(.2,.6,.35,1)' },
+        { transform: tr(11, 11, 3610), offset: 0.92, easing: 'ease-in-out' },
+        { transform: tr(11, 11, 3600) }
+      ], { duration: 2400 });
+    },
     // cheat therapy: the syringe delivers one small cheat; it replicates inside the patient,
     // the cooperator virus disappears, then the cheats do too, and the patient cheers up
     syringe(svg, run) {
@@ -267,7 +327,7 @@
   function resetIcon(svg) {
     if (svg._run) svg._run.timers.forEach(clearTimeout);
     svg._run = null;
-    svg.querySelectorAll('g, path').forEach(g => g.getAnimations().forEach(a => a.cancel()));
+    svg.querySelectorAll('*').forEach(g => g.getAnimations().forEach(a => a.cancel()));
     svg.querySelectorAll('.copy').forEach(c => c.remove());
     const one = svg.querySelector('.one'), many = svg.querySelector('.many'); if (one) { one.style.opacity = 1; many.style.opacity = 0; }
   }

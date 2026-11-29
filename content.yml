@@ -220,6 +220,7 @@ publications:
     items:
       - id: symbionts
         heading: "Transmission mode and relatedness"
+        icon: symbionts
         summary: >-
           Symbionts that transmit vertically (from parent to offspring) generally
           provide more help to their host than those that transmit horizontally
@@ -314,6 +315,7 @@ publications:
     items:
       - id: altruism
         heading: "Altruism in a virus"
+        icon: coins
         summary: >-
           We wrote a short commentary on Domingo-Calap et al’s work showing that
           viral suppression of interferon release from infected cells is costly to
@@ -328,6 +330,7 @@ publications:
 
       - id: hyperspeed
         heading: "The tragedy of the commons at hyperspeed"
+        icon: spin
         summary: >-
           We wrote a short commentary on Kubota et al’s work showing that
           filamentous phage cheats can set in motion rapid coevolutionary cycles in
