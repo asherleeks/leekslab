@@ -338,7 +338,7 @@
       run.A(q('.happy'), [{ opacity: 0 }, { opacity: 0, offset: k(3550) }, { opacity: 1, offset: k(3900) }, { opacity: 1 }], { duration: T });
     }
   };
-  const NO_REVERSE = { syringe: true };
+  const NO_REVERSE = { syringe: true, symbionts: true };
   function resetIcon(svg) {
     if (svg._run) svg._run.timers.forEach(clearTimeout);
     svg._run = null;
