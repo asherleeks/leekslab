@@ -71,7 +71,7 @@ research:
       caption: ""
     - title: data
       text: "We conduct bioinformatic and statistical analyses of viral sequencing datasets, in order to understand the natural history of sociality in viruses."
-      figure: images/research-data.png
+      figure: images/research-data.webp
       caption: ""
 
 # ---------------------------------------------------------- PEOPLE
