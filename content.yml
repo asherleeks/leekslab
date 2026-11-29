@@ -142,9 +142,29 @@ people_you:
 #     website (or equivalent)
 # Copy the template entry below for each person.
 alumni:
-  - name: "[Name]"
-    photo: ""
-    dates: "[dates in the lab]"
+# Undergraduates supervised at UBC, from Asher's UBC CV (November 2026). No photos needed.
+  - name: Clement Yeung
+    dates: "2026 · UBC BIOL448"
+    text: "[a sentence or two on what they did in the lab]"
+    now: "[where they are now]"
+    now_url: ""
+  - name: Lillian Zou
+    dates: "2026 · UBC BIOL448"
+    text: "[a sentence or two on what they did in the lab]"
+    now: "[where they are now]"
+    now_url: ""
+  - name: Kris Mihova
+    dates: "2026 · MITACS International Undergraduate"
+    text: "[a sentence or two on what they did in the lab]"
+    now: "[where they are now]"
+    now_url: ""
+  - name: Pan Quandong
+    dates: "2026 · MITACS International Undergraduate"
+    text: "[a sentence or two on what they did in the lab]"
+    now: "[where they are now]"
+    now_url: ""
+  - name: Finnian Mungoven
+    dates: "2026 · NFRF-funded summer research"
     text: "[a sentence or two on what they did in the lab]"
     now: "[where they are now]"
     now_url: ""
