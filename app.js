@@ -60,8 +60,11 @@
     const inner = f.figure ? `<img src="${esc(f.figure)}" alt="">` : `<div class="slot"><span class="ph">[figure]</span></div>`;
     return `<figure class="frame">${inner}${f.caption ? `<figcaption class="meta">${t(f.caption)}</figcaption>` : ''}</figure>`;
   }
-  function newsList(items) {
-    return `<ul class="news-list">${(items || []).map(n =>
+  function newsList(items, show) {
+    items = items || [];
+    if (show && items.length > show) return newsList(items.slice(0, show)) +
+      `<details class="news-more"><summary>${esc(C.news_more_label || 'Older news')}</summary>${newsList(items.slice(show))}</details>`;
+    return `<ul class="news-list">${items.map(n =>
       `<li><div><span class="date">${t(n.date)}</span><span>${n.link_url ? linkify(t(n.text), n.link_text, n.link_url) : t(n.text)}</span>
         ${n.note ? `<span class="news-note">${t(n.note)}</span>` : ''}
         ${n.photo ? `<img class="news-photo${n.photo_wide ? ' wide' : ''}${n.photo_full ? ' full' : ''}" src="${esc(n.photo)}" alt="">` : ''}
@@ -144,13 +147,11 @@
         <img class="sun" src="assets/sun-homepage.svg" alt="">
         <p class="tagline">${esc(s.tagline)}</p>
         <p class="themes">${themesLine(s.themes)}</p>
-      </header>
-      ${divider}
-      <section class="wrap"><div class="prose"><p>${t(h.intro)}</p></div></section>`;
+      </header>`;
   };
   R['social-viruses'] = () => {
     const v = C.social_viruses || {};
-    return pageHead('Social Viruses?') + `<section class="wrap"><div class="prose"><p>${t(v.blurb)}</p></div></section>
+    return pageHead('Social Viruses?') + `<section class="wrap"><div class="prose">${/^\s*\[.*\]\s*$/.test(v.blurb) ? `<p>${t(v.blurb)}</p>` : md(v.blurb)}</div></section>
       ${divider}
       <section class="wrap"><h2 class="sec-title">${esc(v.more_title)}</h2>
       <div class="three">${(v.links || []).map(l => `<a class="more-card" href="${esc(l.url)}">
@@ -203,17 +204,16 @@
     if (lastSec) html += '</div></details>';
     return pageHead('Publications') + `<section class="wrap"><div class="prose">${intro}</div>${html}</section>`;
   };
-  R.news = () => pageHead('News') + `<section class="wrap">${newsList(C.news)}</section>`;
+  R.news = () => pageHead('News') + `<section class="wrap">${newsList(C.news, 3)}</section>`;
   R.join = () => {
     const j = C.join || {};
     const line = l => esc(l).split(' • ').join(`<span class="sep">${hexdot}</span>`);
     return pageHead('Join us') + `<section class="wrap advert">
         <p>${esc(j.open_line)}</p>
-        <p class="themes">${themesLine(j.approaches || [])}</p>
         ${j.photo ? `<figure class="frame join-photo"><img src="${esc(j.photo)}" alt="Asher, Rowan and Liya, with a space for you"></figure>` : ''}
         <p class="tag">${line(j.tagline || '')}</p>
       </section>
-      <section class="wrap"><div class="prose">${/^\s*\[.*\]\s*$/.test(j.text) ? `<p>${t(j.text)}</p>` : md(j.text)}</div></section>`;
+      <section class="wrap join-text"><div class="prose">${/^\s*\[.*\]\s*$/.test(j.text) ? `<p>${t(j.text)}</p>` : md(j.text)}</div></section>`;
   };
   R.values = () => pageHead('Values') + `<section class="wrap"><p class="soon"><em>Coming soon...</em></p></section>`;
 
@@ -232,7 +232,7 @@
       box.addEventListener('mouseenter', () => hover = true); box.addEventListener('mouseleave', () => hover = false);
       window._slideTimers.push(setInterval(() => { if (hover) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 5000));
     });
-    app.querySelectorAll('details.pub-group, details.pub-item').forEach(d => d.addEventListener('toggle', () => { if (d.open) window.dispatchEvent(new Event('resize')); }));
+    app.querySelectorAll('details.pub-group, details.pub-item, details.news-more').forEach(d => d.addEventListener('toggle', () => { if (d.open) window.dispatchEvent(new Event('resize')); }));
     app.querySelectorAll('[data-widget]').forEach(el => { const w = (window.LeeksWidgets || {})[el.dataset.widget]; if (w) w(el); });
     window.scrollTo(0, 0);
   }

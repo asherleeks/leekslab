@@ -27,12 +27,16 @@ site:
 
 # ---------------------------------------------------------- HOME
 home:
-  intro: "[Home page introduction: a few sentences about the lab, in your words]"
   featured_papers: [multipartite]      # ids from the publications list below
 
 # ---------------------------------------------------------- SOCIAL VIRUSES?
 social_viruses:
-  blurb: "[What we mean by social viruses]"
+  blurb: |
+    Typical approaches within virology assume that viruses evolve to better infect hosts, enabling onward transmission. This ‘one virus, one disease’ paradigm underpins existing efforts to understand, predict, and control viruses.
+
+    In contrast, ‘sociovirology’ is a growing field that centres the role of molecular virus-virus interactions in driving disease outcomes and viral population dynamics. For example, viral infections often depend upon proteins that can be shared among coinfecting viruses. As a result, the way that evolution shapes each virus depends upon what its neighbouring viruses are doing, not just on its own strategy for infecting the host.
+
+    The central claim in sociovirology is that the evolutionary dynamics of virus-virus interactions can be understood by the same evolutionary frameworks that help us to understand the evolution of social interactions elsewhere in nature. For a human, or a bird, or a mammal, a social interaction might involve a behaviour. For viruses, social interactions typically take place at the molecular level: cooperation or conflict over shared resources.
   more_title: find out more...
   links:
     - kind: talk
@@ -350,6 +354,8 @@ publications:
 # into a link), photo (an image in images/) or photos (a list of images that
 # fade from one to the next), note (a short line underneath),
 # and slideshow (a list of images that slowly fade from one to the next).
+# Only the newest three news items show; the rest sit behind this button.
+news_more_label: "Older news"
 news:
   - date: Friday October 30th 2026
     text: "We made a pumpkin based on Joe McKellar and Karim Majzoub's spooky discovery that deltaviruses spread as viral 'trojan horses'. Unfortunately, our pumpkin did not place at the BRC's annual pumpkin-carving competition :( Next year!"
@@ -403,7 +409,6 @@ news:
 # list, [words](link) becomes a link, and a blank line starts a new paragraph.
 join:
   open_line: "We are always open to hearing from interested students, postdocs, or collaborators"
-  approaches: [evolutionary theory, experimental microbiology, viral bioinformatics]
   photo: images/join-lab.jpg
   tagline: "experience optional • enthusiasm essential"
   # "text" understands simple formatting: lines starting "- " become a bulleted

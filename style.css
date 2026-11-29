@@ -229,3 +229,15 @@ footer .fine{font-size:var(--fine);color:var(--ink-muted);margin-top:var(--space
 .pub-item.has-icon > summary h3::after{display:none}
 .pub-icon{display:inline-block;vertical-align:-4px;margin-left:12px;transition:transform .2s}
 .pub-item[open] > summary .pub-icon{transform:scale(1.12)}
+
+/* news: older items behind a button */
+.news-more{margin-top:var(--space-3)}
+.news-more > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-size:var(--small);color:var(--ink);border:1px solid var(--border);padding:6px 16px;margin-bottom:var(--space-2)}
+.news-more > summary::-webkit-details-marker{display:none}
+.news-more > summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--accent-news);border-bottom:1.5px solid var(--accent-news);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.news-more[open] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+.news-more > summary:hover{background:var(--surface-tint)}
+
+/* join us: everything centred */
+.join-text .prose{text-align:center;margin-left:auto;margin-right:auto}
+.join-text .md-list{list-style-position:inside;padding-left:0}
